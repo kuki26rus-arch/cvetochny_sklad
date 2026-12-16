@@ -29,6 +29,7 @@
         body {
             -webkit-tap-highlight-color: transparent;
             background-color: #FFFFFF;
+            overflow-x: hidden;
         }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -41,18 +42,93 @@
             padding-bottom: env(safe-area-inset-bottom);
         }
         @keyframes slide-up {
-            from { transform: translateY(100%); }
-            to { transform: translateY(0); }
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
         .animate-slide-up {
-            animation: slide-up 0.3s ease-out;
+            animation: slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         @keyframes fade-in {
-            from { opacity: 0; transform: translate(-50%, -20px); }
-            to { opacity: 1; transform: translate(-50%, 0); }
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .animate-fade-in {
-            animation: fade-in 0.3s ease-out;
+            animation: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); filter: drop-shadow(0 15px 25px rgba(225, 29, 72, 0.2)); }
+            50% { transform: translateY(-10px); filter: drop-shadow(0 24px 34px rgba(225, 29, 72, 0.32)); }
+        }
+        .animate-logo-float {
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+        /* Pointer events none for decorative elements to never block clicks */
+        .decorative-glow, .absolute.inset-0, .absolute.-right-16, .absolute.-left-16 {
+            pointer-events: none !important;
+        }
+        
+        /* Micro-interactions & tactile feedback */
+        button, .category-btn, input, select, textarea, label {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        button:active, .category-btn:active {
+            transform: scale(0.96) !important;
+        }
+        .product-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 32px -8px rgba(225, 29, 72, 0.15), 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+        }
+        .product-card img {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover img {
+            transform: scale(1.04);
+        }
+
+        /* Responsive logo sizes */
+        .logo-header {
+            height: 96px !important;
+            max-height: 110px !important;
+            width: auto !important;
+            object-fit: contain;
+        }
+        .logo-hero {
+            height: 160px !important;
+            max-height: 220px !important;
+            width: auto !important;
+            object-fit: contain;
+        }
+        .logo-quiz {
+            height: 84px !important;
+            max-height: 96px !important;
+            width: auto !important;
+            object-fit: contain;
+        }
+        .logo-modal {
+            height: 72px !important;
+            max-height: 80px !important;
+            width: auto !important;
+            object-fit: contain;
+        }
+        .logo-footer {
+            height: 96px !important;
+            max-height: 110px !important;
+            width: auto !important;
+            object-fit: contain;
+            filter: none !important;
+            opacity: 1 !important;
+        }
+
+        @media (min-width: 768px) {
+            .logo-header {
+                height: 104px !important;
+            }
+            .logo-hero {
+                height: 200px !important;
+            }
         }
     </style>
 </head>
@@ -61,23 +137,23 @@
     <div id="app" class="min-h-screen flex flex-col pb-20 md:pb-0">
         
         <!-- Header -->
-        <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-rose-100">
-            <div class="container mx-auto px-4 py-3">
-                <div class="flex items-center justify-between mb-2">
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-rose-100 shadow-sm">
+            <div class="container mx-auto px-4 py-2">
+                <div class="flex items-center justify-between flex-wrap gap-2">
                     <!-- Logo & Badge -->
                     <div class="flex items-center gap-3">
-                        <img src="logo.png" alt="Цветочный Склад 24/7" class="w-10 h-10 object-contain">
+                        <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-header">
                         <div>
                             <h1 class="text-lg font-bold leading-tight text-primary">Цветочный Склад</h1>
                             <div class="flex items-center gap-2">
                                 <span class="text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-primary px-1.5 py-0.5 rounded">24/7</span>
-                                <span class="text-[10px] font-medium text-slate-500">Оптовые цены</span>
+                                <span class="text-[10px] font-medium text-slate-500">Оптовые цены КМВ</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Branch Selector Trigger -->
-                    <button id="branch-trigger" class="flex flex-col items-end text-right">
+                    <button id="branch-trigger" class="flex flex-col items-end text-right hover:opacity-80 active:scale-95">
                         <span class="text-[10px] text-slate-400 uppercase font-bold">Ваш филиал</span>
                         <div class="flex items-center gap-1 text-sm font-semibold text-slate-700">
                             <i data-lucide="map-pin" class="w-3 h-3 text-primary"></i>
@@ -91,68 +167,120 @@
 
         <!-- Main Content -->
         <main class="flex-grow">
-            <!-- Hero & Quiz -->
-            <section class="bg-bgSoft px-4 py-8">
-                <div class="container mx-auto">
-                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-rose-50 relative overflow-hidden">
-                        <div class="relative z-10">
-                            <h2 class="text-2xl font-bold mb-2">Нужна помощь с выбором?</h2>
-                            <p class="text-slate-500 text-sm mb-6">Подберем идеальный букет под ваш бюджет за 30 секунд</p>
-                            <button onclick="openQuiz()" class="bg-primary hover:bg-primaryLight text-white px-6 py-3 rounded-2xl font-bold transition-all flex items-center gap-2 shadow-lg shadow-rose-200">
+            
+            <!-- Hero Banner -->
+            <section class="bg-bgSoft px-4 py-8 md:py-12 animate-fade-in relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-rose-100/50 via-transparent to-rose-50/30 pointer-events-none"></div>
+                <div class="container mx-auto relative z-10">
+                    <div class="bg-white rounded-[36px] p-8 md:p-12 shadow-xl shadow-rose-100/40 border border-rose-100/80 relative overflow-hidden text-center flex flex-col items-center">
+                        <div class="absolute -right-16 -top-16 w-64 h-64 bg-rose-200/30 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-rose-300/20 rounded-full blur-3xl pointer-events-none"></div>
+                        
+                        <!-- Large Floating Logo -->
+                        <div class="mb-6 relative z-10 animate-logo-float">
+                            <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-hero">
+                        </div>
+
+                        <span class="text-xs font-bold uppercase tracking-widest text-primary bg-rose-50 px-3 py-1 rounded-full mb-3 shadow-sm border border-rose-100">Сеть складов цветов №1 на КМВ</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold mb-3 text-slate-900 tracking-tight">Цветочный Склад 24/7</h2>
+                        <p class="text-slate-600 text-base md:text-lg mb-8 max-w-xl mx-auto leading-relaxed">Свежие цветы прямо с плантаций круглосуточно с доставкой по Ессентукам, Пятигорску и всей КМВ по оптовым ценам.</p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center">
+                            <button onclick="openQuiz()" class="bg-primary hover:bg-primaryLight text-white px-8 py-4 rounded-2xl font-bold transition-all flex items-center justify-center gap-3 shadow-xl shadow-rose-200/60 active:scale-95 text-base">
                                 <i data-lucide="sparkles" class="w-5 h-5"></i>
                                 Подобрать букет
                             </button>
-                        </div>
-                        <div class="absolute -right-4 -bottom-4 opacity-10">
-                            <i data-lucide="flower-2" class="w-32 h-32 text-primary"></i>
+                            <a href="#product-grid" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-8 py-4 rounded-2xl font-bold transition-all flex items-center justify-center gap-2 active:scale-95 text-base">
+                                <i data-lucide="grid" class="w-5 h-5 text-slate-600"></i>
+                                Смотреть каталог
+                            </a>
                         </div>
                     </div>
                 </div>
             </section>
 
+            <!-- Quiz Banner Promo (Secondary) -->
+            <section class="px-4 py-4">
+                <div class="container mx-auto">
+                    <div class="bg-gradient-to-r from-rose-500 to-primary text-white rounded-3xl p-6 shadow-md relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="absolute -right-10 -bottom-10 opacity-15 pointer-events-none">
+                            <i data-lucide="flower-2" class="w-48 h-48 text-white"></i>
+                        </div>
+                        <div class="relative z-10 text-center md:text-left">
+                            <h3 class="text-xl font-bold mb-1">Нужна помощь с выбором букета?</h3>
+                            <p class="text-rose-100 text-sm">Пройдите быстрый квиз и получите идеальную композицию под ваш бюджет за 30 секунд</p>
+                        </div>
+                        <button onclick="openQuiz()" class="relative z-10 bg-white text-primary hover:bg-rose-50 px-6 py-3 rounded-2xl font-bold transition-all flex items-center gap-2 shadow-lg whitespace-nowrap active:scale-95">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-primary"></i>
+                            Запустить квиз
+                        </button>
+                    </div>
+                </div>
+            </section>
+
             <!-- Categories -->
-            <section class="py-6 overflow-x-auto no-scrollbar">
+            <section class="py-6 overflow-x-auto no-scrollbar animate-fade-in">
                 <div id="category-list" class="flex gap-3 px-4 min-w-max container mx-auto">
                     <!-- Categories will be injected here -->
                 </div>
             </section>
 
             <!-- Product Grid -->
-            <section class="px-4 py-4">
+            <section class="px-4 py-4 mb-12">
                 <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 container mx-auto">
                     <!-- Products will be injected here -->
                 </div>
             </section>
         </main>
 
+        <!-- Footer -->
+        <footer class="bg-slate-900 text-white pt-12 pb-24 md:pb-12 border-t border-slate-800">
+            <div class="container mx-auto px-4 flex flex-col items-center text-center">
+                <div class="mb-4">
+                    <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-footer">
+                </div>
+                <h3 class="text-xl font-bold mb-2">Цветочный Склад 24/7</h3>
+                <p class="text-slate-400 text-sm max-w-md mb-6">Круглосуточная оптово-розничная доставка свежих цветов на Кавказских Минеральных Водах.</p>
+                <div class="flex gap-4 mb-8">
+                    <a href="https://wa.me/79672020000" target="_blank" class="w-10 h-10 bg-slate-800 hover:bg-primary rounded-xl flex items-center justify-center transition-colors">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </a>
+                    <a href="tel:+79672020000" class="w-10 h-10 bg-slate-800 hover:bg-primary rounded-xl flex items-center justify-center transition-colors">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </a>
+                </div>
+                <p class="text-xs text-slate-500">© 2026 Цветочный Склад 24/7. Все права защищены.</p>
+            </div>
+        </footer>
+
         <!-- Bottom Navigation (Mobile) -->
-        <nav class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-slate-100 px-6 py-3 flex justify-between items-center z-50 md:hidden safe-bottom">
-            <button onclick="scrollToTop()" class="flex flex-col items-center gap-1 text-primary">
+        <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-lg border-t border-slate-100 px-6 py-3 flex justify-between items-center z-50 md:hidden safe-bottom shadow-lg">
+            <button onclick="scrollToTop()" class="flex flex-col items-center gap-1 text-primary active:scale-95">
                 <i data-lucide="home" class="w-6 h-6"></i>
                 <span class="text-[10px] font-bold">Главная</span>
             </button>
-            <button class="flex flex-col items-center gap-1 text-slate-400">
+            <button onclick="document.getElementById('product-grid').scrollIntoView({behavior: 'smooth'})" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 active:scale-95">
                 <i data-lucide="search" class="w-6 h-6"></i>
-                <span class="text-[10px] font-medium">Поиск</span>
+                <span class="text-[10px] font-medium">Каталог</span>
             </button>
-            <button onclick="toggleCart()" class="flex flex-col items-center gap-1 text-slate-400 relative">
+            <button onclick="toggleCart()" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 relative active:scale-95">
                 <i data-lucide="shopping-cart" class="w-6 h-6"></i>
                 <span class="text-[10px] font-medium">Корзина</span>
-                <span id="cart-count" class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden animate-fade-in">0</span>
             </button>
-            <button class="flex flex-col items-center gap-1 text-slate-400">
-                <i data-lucide="user" class="w-6 h-6"></i>
-                <span class="text-[10px] font-medium">Профиль</span>
+            <button onclick="branchTrigger.click()" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 active:scale-95">
+                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                <span class="text-[10px] font-medium">Филиал</span>
             </button>
         </nav>
 
         <!-- Branch Modal -->
         <div id="branch-modal" class="fixed inset-0 z-[60] hidden">
-            <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeBranchModal()"></div>
-            <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-[32px] p-6 animate-slide-up max-h-[80vh] overflow-y-auto">
+            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="closeBranchModal()"></div>
+            <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-[36px] p-6 animate-slide-up max-h-[85vh] overflow-y-auto shadow-2xl">
                 <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-6"></div>
-                <h3 class="text-xl font-bold mb-6">Выберите филиал</h3>
-                <div class="space-y-4" id="branch-list">
+                <h3 class="text-xl font-bold mb-6 text-center">Выберите филиал на КМВ</h3>
+                <div class="space-y-4 max-w-md mx-auto" id="branch-list">
                     <!-- Branches will be injected here -->
                 </div>
             </div>
@@ -160,16 +288,19 @@
 
         <!-- Quiz Modal -->
         <div id="quiz-modal" class="fixed inset-0 z-[70] hidden overflow-y-auto">
-            <div class="min-h-screen bg-white p-6 flex flex-col">
-                <div class="flex items-center justify-between mb-8">
-                    <button onclick="closeQuiz()" class="p-2 -ml-2">
+            <div class="min-h-screen bg-white p-6 flex flex-col animate-fade-in relative">
+                <div class="absolute inset-0 bg-gradient-to-b from-rose-50/50 to-transparent pointer-events-none"></div>
+                <div class="flex items-center justify-between mb-8 relative z-10 max-w-lg mx-auto w-full">
+                    <button onclick="closeQuiz()" class="p-2 -ml-2 rounded-full hover:bg-slate-100 active:scale-95">
                         <i data-lucide="x" class="w-6 h-6"></i>
                     </button>
-                    <h3 class="text-xl font-bold">Подобрать букет</h3>
+                    <div class="flex items-center gap-2">
+                        <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-quiz">
+                    </div>
                     <div class="w-10"></div>
                 </div>
                 
-                <div id="quiz-content" class="flex-grow flex flex-col justify-center max-w-lg mx-auto w-full">
+                <div id="quiz-content" class="flex-grow flex flex-col justify-center max-w-lg mx-auto w-full relative z-10 pb-12">
                     <!-- Quiz steps will be injected here -->
                 </div>
             </div>
@@ -177,96 +308,104 @@
 
         <!-- Cart Sidebar/Modal -->
         <div id="cart-modal" class="fixed inset-0 z-[60] hidden">
-            <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="toggleCart()"></div>
-            <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
-                <div class="p-6 border-b border-slate-100 flex items-center justify-between">
-                    <h3 class="text-xl font-bold">Корзина</h3>
-                    <button onclick="toggleCart()" class="p-2 hover:bg-slate-100 rounded-full">
+            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="toggleCart()"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-slide-up">
+                <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-white">
+                    <div class="flex items-center gap-3">
+                        <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-modal">
+                        <h3 class="text-xl font-bold">Корзина</h3>
+                    </div>
+                    <button onclick="toggleCart()" class="p-2 hover:bg-slate-100 rounded-full active:scale-95">
                         <i data-lucide="x" class="w-6 h-6"></i>
                     </button>
                 </div>
                 <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-6">
                     <!-- Cart items will be injected here -->
-                    <div id="empty-cart" class="flex flex-col items-center justify-center h-full text-slate-400">
+                    <div id="empty-cart" class="flex flex-col items-center justify-center h-full text-slate-400 py-12">
                         <i data-lucide="shopping-bag" class="w-16 h-16 mb-4 opacity-20"></i>
-                        <p>В корзине пока пусто</p>
+                        <p class="font-medium">В корзине пока пусто</p>
                     </div>
                 </div>
                 <div id="cart-footer" class="p-6 border-t border-slate-100 bg-bgSoft hidden">
                     <div class="flex justify-between mb-4">
-                        <span class="text-slate-500">Итого:</span>
-                        <span id="cart-total" class="text-xl font-bold text-primary">0 ₽</span>
+                        <span class="text-slate-500 font-medium">Итого к оплате:</span>
+                        <span id="cart-total" class="text-2xl font-bold text-primary">0 ₽</span>
                     </div>
-                    <button onclick="openCheckout()" class="w-full bg-primary text-white py-4 rounded-2xl font-bold shadow-lg shadow-rose-200">Оформить заказ</button>
+                    <button onclick="openCheckout()" class="w-full bg-primary hover:bg-primaryLight text-white py-4 rounded-2xl font-bold shadow-lg shadow-rose-200 active:scale-95 text-base flex items-center justify-center gap-2">
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        Оформить заказ
+                    </button>
                 </div>
             </div>
         </div>
 
         <!-- Checkout Modal -->
         <div id="checkout-modal" class="fixed inset-0 z-[70] hidden overflow-y-auto">
-            <div class="min-h-screen bg-white p-6">
-                <div class="flex items-center justify-between mb-8">
-                    <button onclick="closeCheckout()" class="p-2 -ml-2">
+            <div class="min-h-screen bg-white p-6 animate-fade-in">
+                <div class="flex items-center justify-between mb-8 max-w-lg mx-auto">
+                    <button onclick="closeCheckout()" class="p-2 -ml-2 rounded-full hover:bg-slate-100 active:scale-95">
                         <i data-lucide="arrow-left" class="w-6 h-6"></i>
                     </button>
-                    <h3 class="text-xl font-bold">Оформление заказа</h3>
+                    <div class="flex items-center gap-2">
+                        <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-modal">
+                    </div>
                     <div class="w-10"></div>
                 </div>
                 
-                <form id="checkout-form" class="space-y-8 max-w-lg mx-auto" onsubmit="handleCheckout(event)">
+                <form id="checkout-form" class="space-y-6 max-w-lg mx-auto pb-12" onsubmit="handleCheckout(event)">
                     <!-- Delivery Type -->
                     <div class="space-y-3">
-                        <label class="text-sm font-bold text-slate-400 uppercase">Способ получения</label>
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Способ получения</label>
                         <div class="grid grid-cols-2 gap-3">
-                            <label class="relative flex items-center justify-center p-4 border-2 border-primary bg-rose-50 rounded-2xl cursor-pointer transition-all" id="label-delivery">
+                            <label class="relative flex items-center justify-center p-4 border-2 border-primary bg-rose-50 rounded-2xl cursor-pointer transition-all active:scale-95" id="label-delivery">
                                 <input type="radio" name="delivery_type" value="delivery" checked class="hidden" onchange="toggleDeliveryFields(true)">
-                                <span class="font-bold text-primary">Доставка</span>
+                                <span class="font-bold text-primary">Доставка по КМВ</span>
                             </label>
-                            <label class="relative flex items-center justify-center p-4 border-2 border-slate-100 rounded-2xl cursor-pointer transition-all" id="label-pickup">
+                            <label class="relative flex items-center justify-center p-4 border-2 border-slate-100 rounded-2xl cursor-pointer transition-all active:scale-95" id="label-pickup">
                                 <input type="radio" name="delivery_type" value="pickup" class="hidden" onchange="toggleDeliveryFields(false)">
-                                <span class="font-bold text-slate-600">Самовывоз</span>
+                                <span class="font-bold text-slate-600">Самовывоз 24/7</span>
                             </label>
                         </div>
                     </div>
 
                     <!-- Address -->
                     <div id="delivery-fields" class="space-y-3">
-                        <label class="text-sm font-bold text-slate-400 uppercase">Адрес доставки по КМВ</label>
-                        <input type="text" name="address" placeholder="Город, улица, дом, кв" class="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 outline-none">
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Адрес доставки</label>
+                        <input type="text" name="address" placeholder="Город, улица, дом, кв" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
                     </div>
 
                     <!-- Pickup Branch -->
                     <div id="pickup-fields" class="space-y-3 hidden">
-                        <label class="text-sm font-bold text-slate-400 uppercase">Филиал для самовывоза</label>
-                        <div class="p-4 bg-slate-50 rounded-2xl font-medium text-slate-700" id="checkout-pickup-branch">
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Выбранный филиал</label>
+                        <div class="p-4 bg-rose-50/50 border border-rose-100 rounded-2xl font-medium text-slate-800 flex items-center justify-between" id="checkout-pickup-branch">
                             <!-- Current branch will be here -->
                         </div>
                     </div>
 
                     <!-- Postcard -->
                     <div class="space-y-3">
-                        <label class="text-sm font-bold text-slate-400 uppercase">Текст для открытки (бесплатно)</label>
-                        <textarea name="postcard" placeholder="Напишите теплые слова..." rows="3" class="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 outline-none resize-none"></textarea>
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Текст для открытки (бесплатно)</label>
+                        <textarea name="postcard" placeholder="Напишите теплые пожелания..." rows="3" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none resize-none transition-all"></textarea>
                     </div>
 
                     <!-- Options -->
-                    <div class="space-y-4">
-                        <label class="flex items-center gap-3 cursor-pointer">
+                    <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <label class="flex items-center gap-3 cursor-pointer select-none">
                             <input type="checkbox" name="photo_before" class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary">
-                            <span class="text-sm font-medium text-slate-600">Прислать фото букета перед отправкой</span>
+                            <span class="text-sm font-medium text-slate-700">Прислать фото готового букета перед отправкой</span>
                         </label>
-                        <label class="flex items-center gap-3 cursor-pointer">
+                        <label class="flex items-center gap-3 cursor-pointer select-none">
                             <input type="checkbox" name="anonymous" class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary">
-                            <span class="text-sm font-medium text-slate-600">Доставить анонимно</span>
+                            <span class="text-sm font-medium text-slate-700">Доставить анонимно (не говорить от кого)</span>
                         </label>
                     </div>
 
                     <div class="pt-4">
-                        <button type="submit" class="w-full bg-primary text-white py-4 rounded-2xl font-bold shadow-lg shadow-rose-200 flex items-center justify-center gap-2">
+                        <button type="submit" class="w-full bg-primary hover:bg-primaryLight text-white py-4 rounded-2xl font-bold shadow-xl shadow-rose-200 flex items-center justify-center gap-3 active:scale-95 text-base transition-all">
                             <i data-lucide="message-circle" class="w-5 h-5"></i>
-                            Заказать в WhatsApp
+                            Заказать через WhatsApp
                         </button>
-                        <p class="text-center text-[10px] text-slate-400 mt-4">Нажимая кнопку, вы соглашаетесь с правилами сервиса</p>
+                        <p class="text-center text-[11px] text-slate-400 mt-4">Нажимая кнопку, вы перейдете в WhatsApp для подтверждения заказа с менеджером</p>
                     </div>
                 </form>
             </div>
@@ -375,7 +514,7 @@
         function renderCategories() {
             const list = document.getElementById('category-list');
             list.innerHTML = categories.map(cat => `
-                <button onclick="filterCategory('${cat}')" class="category-btn ${currentCategory === cat ? 'active bg-primary text-white shadow-md shadow-rose-100' : 'bg-white border border-slate-100 text-slate-600'} px-5 py-2.5 rounded-full text-sm font-semibold transition-all">
+                <button onclick="filterCategory('${cat}')" class="category-btn ${currentCategory === cat ? 'active bg-primary text-white shadow-lg shadow-rose-200' : 'bg-white border border-slate-200 text-slate-700 hover:border-primary/50'} px-5 py-2.5 rounded-full text-sm font-semibold transition-all active:scale-95">
                     ${cat}
                 </button>
             `).join('');
@@ -386,19 +525,19 @@
             const filtered = currentCategory === "Все" ? products : products.filter(p => p.category === currentCategory);
             
             grid.innerHTML = filtered.map(p => `
-                <div class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-shadow group flex flex-col h-full">
-                    <div class="relative aspect-[4/5] overflow-hidden">
-                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        ${p.badge ? `<span class="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-lg shadow-lg">${p.badge}</span>` : ''}
+                <div class="product-card bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm flex flex-col h-full">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-slate-50">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">
+                        ${p.badge ? `<span class="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-xl shadow-md">${p.badge}</span>` : ''}
                     </div>
                     <div class="p-4 flex flex-col flex-grow">
                         <p class="text-[10px] text-slate-400 font-bold uppercase mb-1">${p.category.split(' ')[0]}</p>
-                        <h4 class="font-bold text-sm mb-2 line-clamp-2">${p.name}</h4>
+                        <h4 class="font-bold text-sm mb-2 line-clamp-2 text-slate-800">${p.name}</h4>
                         
                         ${p.options ? `
                             <div class="flex flex-wrap gap-1.5 mb-3">
                                 ${p.options.map(opt => `
-                                    <button onclick="updateProductPrice(${p.id}, ${opt})" class="text-[10px] font-bold border border-slate-100 px-2 py-1 rounded-md hover:border-primary hover:text-primary transition-colors">
+                                    <button onclick="updateProductPrice(${p.id}, ${opt})" class="text-[10px] font-bold border border-slate-200 px-2 py-1 rounded-md hover:border-primary hover:text-primary transition-colors active:scale-95">
                                         ${opt} шт
                                     </button>
                                 `).join('')}
@@ -407,10 +546,10 @@
 
                         <div class="flex items-center justify-between mt-auto pt-2">
                             <div>
-                                <span class="text-lg font-bold text-slate-900" id="price-${p.id}">${p.price} ₽</span>
+                                <span class="text-base md:text-lg font-bold text-slate-900" id="price-${p.id}">${p.price} ₽</span>
                                 ${p.oldPrice ? `<span class="text-[10px] text-slate-400 line-through ml-1">${p.oldPrice} ₽</span>` : ''}
                             </div>
-                            <button onclick="addToCart(${p.id})" class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center hover:bg-primaryLight transition-colors shadow-lg shadow-rose-100">
+                            <button onclick="addToCart(${p.id})" class="w-10 h-10 bg-primary text-white rounded-2xl flex items-center justify-center hover:bg-primaryLight transition-all shadow-lg shadow-rose-200 active:scale-95">
                                 <i data-lucide="plus" class="w-5 h-5"></i>
                             </button>
                         </div>
@@ -425,7 +564,6 @@
             if (product.basePrice) {
                 product.price = product.basePrice * qty;
             } else {
-                // For bouquets, we can have fixed prices for packs
                 const packPrices = { 15: 2450, 25: 3900, 51: 7500 };
                 product.price = packPrices[qty] || product.price;
             }
@@ -441,18 +579,18 @@
         function renderBranches() {
             const list = document.getElementById('branch-list');
             list.innerHTML = branches.map(b => `
-                <div onclick="selectBranch(${b.id})" class="p-4 border-2 ${currentBranch.id === b.id ? 'border-primary bg-rose-50' : 'border-slate-100'} rounded-2xl cursor-pointer transition-all">
+                <div onclick="selectBranch(${b.id})" class="p-5 border-2 ${currentBranch.id === b.id ? 'border-primary bg-rose-50 shadow-md' : 'border-slate-100 hover:border-slate-200'} rounded-3xl cursor-pointer transition-all active:scale-95">
                     <div class="flex justify-between items-start mb-2">
-                        <h4 class="font-bold text-slate-900">${b.city}</h4>
-                        <span class="text-[10px] font-bold text-secondary bg-green-50 px-2 py-1 rounded">ОТКРЫТО 24/7</span>
+                        <h4 class="font-bold text-slate-900 text-base">${b.city}</h4>
+                        <span class="text-[10px] font-bold text-secondary bg-green-50 px-2.5 py-1 rounded-full border border-green-100">ОТКРЫТО 24/7</span>
                     </div>
-                    <p class="text-sm text-slate-500 mb-3">${b.address}</p>
+                    <p class="text-sm text-slate-600 mb-4">${b.address}</p>
                     <div class="flex gap-2">
-                        <a href="tel:${b.phone.replace(/\D/g, '')}" class="flex-grow flex items-center justify-center gap-2 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
-                            <i data-lucide="phone" class="w-3 h-3"></i> Позвонить
+                        <a href="tel:${b.phone.replace(/\D/g, '')}" onclick="event.stopPropagation()" class="flex-grow flex items-center justify-center gap-2 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors">
+                            <i data-lucide="phone" class="w-3.5 h-3.5 text-primary"></i> Позвонить
                         </a>
-                        <button class="flex-grow flex items-center justify-center gap-2 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
-                            <i data-lucide="navigation" class="w-3 h-3"></i> Маршрут
+                        <button onclick="event.stopPropagation(); showToast('Маршрут построен к филиалу: ${b.city}, ${b.address}')" class="flex-grow flex items-center justify-center gap-2 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors">
+                            <i data-lucide="navigation" class="w-3.5 h-3.5 text-primary"></i> Маршрут
                         </button>
                     </div>
                 </div>
@@ -464,9 +602,16 @@
         function selectBranch(id) {
             currentBranch = branches.find(b => b.id === id);
             document.getElementById('current-branch-name').innerText = `${currentBranch.city}, ${currentBranch.address}`;
-            document.getElementById('checkout-pickup-branch').innerText = `${currentBranch.city}, ${currentBranch.address}`;
+            document.getElementById('checkout-pickup-branch').innerHTML = `
+                <div>
+                    <p class="font-bold text-slate-900">${currentBranch.city}, ${currentBranch.address}</p>
+                    <p class="text-xs text-slate-500">Круглосуточно 24/7</p>
+                </div>
+                <span class="text-xs font-bold text-primary bg-white px-3 py-1 rounded-xl shadow-sm">Выбрано</span>
+            `;
             closeBranchModal();
             renderBranches();
+            showToast(`Филиал изменен: ${currentBranch.city}`);
         }
 
         function addToCart(productId) {
@@ -480,7 +625,7 @@
             }
             
             updateCartUI();
-            showToast('Товар добавлен в корзину');
+            showToast('Товар успешно добавлен в корзину');
         }
 
         function updateCartUI() {
@@ -506,18 +651,18 @@
                 document.getElementById('cart-total').innerText = `${total} ₽`;
                 
                 itemsContainer.innerHTML = cart.map(item => `
-                    <div class="flex gap-4">
-                        <img src="${item.image}" class="w-20 h-24 object-cover rounded-2xl">
+                    <div class="flex gap-4 items-center bg-slate-50/70 p-3 rounded-2xl border border-slate-100">
+                        <img src="${item.image}" class="w-20 h-20 object-cover rounded-xl shadow-sm">
                         <div class="flex-grow">
-                            <h4 class="font-bold text-sm mb-1">${item.name}</h4>
-                            <p class="text-primary font-bold mb-3">${item.price} ₽</p>
-                            <div class="flex items-center gap-4">
-                                <div class="flex items-center border border-slate-100 rounded-lg">
-                                    <button onclick="changeQty(${item.id}, -1)" class="p-1 px-2 text-slate-400">-</button>
+                            <h4 class="font-bold text-sm mb-1 text-slate-800">${item.name}</h4>
+                            <p class="text-primary font-bold mb-2">${item.price} ₽</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center border border-slate-200 bg-white rounded-xl shadow-sm">
+                                    <button onclick="changeQty(${item.id}, -1)" class="p-1.5 px-3 text-slate-500 hover:text-primary font-bold">-</button>
                                     <span class="text-sm font-bold px-2">${item.quantity}</span>
-                                    <button onclick="changeQty(${item.id}, 1)" class="p-1 px-2 text-slate-400">+</button>
+                                    <button onclick="changeQty(${item.id}, 1)" class="p-1.5 px-3 text-slate-500 hover:text-primary font-bold">+</button>
                                 </div>
-                                <button onclick="removeFromCart(${item.id})" class="text-[10px] font-bold text-slate-400 uppercase">Удалить</button>
+                                <button onclick="removeFromCart(${item.id})" class="text-[11px] font-bold text-slate-400 hover:text-primary uppercase transition-colors">Удалить</button>
                             </div>
                         </div>
                     </div>
@@ -537,6 +682,7 @@
         function removeFromCart(id) {
             cart = cart.filter(i => i.id !== id);
             updateCartUI();
+            showToast('Товар удален из корзины');
         }
 
         // Quiz Logic
@@ -551,7 +697,7 @@
             },
             {
                 question: "Предпочтения по цвету?",
-                options: ["Красный/Розовый", "Белый/Кремовый", "Яркий микс", "Нежные тона"]
+                options: ["Красный / Розовый", "Белый / Кремовый", "Яркий микс", "Нежные пастельные тона"]
             }
         ];
 
@@ -572,17 +718,19 @@
             
             content.innerHTML = `
                 <div class="text-center mb-8">
-                    <span class="text-primary font-bold text-sm uppercase tracking-widest">Шаг ${quizStep + 1} из ${quizSteps.length}</span>
-                    <h2 class="text-2xl font-bold mt-2">${step.question}</h2>
+                    <span class="text-primary font-bold text-xs uppercase tracking-widest bg-rose-50 px-3 py-1 rounded-full border border-rose-100">Шаг ${quizStep + 1} из ${quizSteps.length}</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold mt-3 text-slate-900">${step.question}</h2>
                 </div>
                 <div class="grid gap-3">
                     ${step.options.map(opt => `
-                        <button onclick="nextQuizStep('${opt}')" class="w-full p-5 text-left bg-slate-50 hover:bg-rose-50 border-2 border-transparent hover:border-primary rounded-2xl font-semibold transition-all">
-                            ${opt}
+                        <button onclick="nextQuizStep('${opt}')" class="w-full p-5 text-left bg-slate-50 hover:bg-rose-50 border-2 border-slate-100 hover:border-primary rounded-2xl font-semibold text-slate-800 transition-all shadow-sm active:scale-95 flex items-center justify-between group">
+                            <span>${opt}</span>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:text-primary transition-colors"></i>
                         </button>
                     `).join('')}
                 </div>
             `;
+            lucide.createIcons();
         }
 
         function nextQuizStep(answer) {
@@ -598,13 +746,15 @@
         function showQuizResults() {
             const content = document.getElementById('quiz-content');
             content.innerHTML = `
-                <div class="text-center">
-                    <div class="w-20 h-20 bg-green-100 text-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                <div class="text-center animate-fade-in">
+                    <div class="w-20 h-20 bg-green-100 text-secondary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-md shadow-green-100">
                         <i data-lucide="check-circle" class="w-10 h-10"></i>
                     </div>
-                    <h2 class="text-2xl font-bold mb-4">Мы подобрали варианты!</h2>
-                    <p class="text-slate-500 mb-8">Наш флорист уже готов предложить лучшие букеты под ваши критерии.</p>
-                    <button onclick="closeQuiz(); filterCategory('Букеты по оптовым ценам')" class="w-full bg-primary text-white py-4 rounded-2xl font-bold shadow-lg shadow-rose-200">Посмотреть подборку</button>
+                    <h2 class="text-2xl font-extrabold mb-3 text-slate-900">Идеальные варианты подобраны!</h2>
+                    <p class="text-slate-500 mb-8 max-w-sm mx-auto text-sm">Наши флористы подготовили подборку букетов под ваши параметры со скидкой 10%.</p>
+                    <button onclick="closeQuiz(); filterCategory('Букеты по оптовым ценам'); document.getElementById('product-grid').scrollIntoView({behavior: 'smooth'})" class="w-full bg-primary hover:bg-primaryLight text-white py-4 rounded-2xl font-bold shadow-xl shadow-rose-200 active:scale-95 text-base transition-all">
+                        Посмотреть персональную подборку
+                    </button>
                 </div>
             `;
             lucide.createIcons();
@@ -629,18 +779,18 @@
             const formData = new FormData(e.target);
             const data = Object.fromEntries(formData.entries());
             
-            let message = `*Новый заказ с сайта Цветочный Склад 24/7*\n\n`;
-            message += `*Товары:*\n`;
+            let message = `*Новый заказ с сайта Цветочный Склад 24/7 (КМВ)*\n\n`;
+            message += `*Состав заказа:*\n`;
             cart.forEach(item => {
                 message += `- ${item.name} x${item.quantity} (${item.price * item.quantity} ₽)\n`;
             });
-            message += `\n*Итого:* ${cart.reduce((sum, i) => sum + i.price * i.quantity, 0)} ₽\n\n`;
-            message += `*Способ:* ${data.delivery_type === 'delivery' ? 'Доставка' : 'Самовывоз'}\n`;
-            if (data.delivery_type === 'delivery') message += `*Адрес:* ${data.address}\n`;
-            else message += `*Филиал:* ${currentBranch.city}, ${currentBranch.address}\n`;
+            message += `\n*Итого к оплате:* ${cart.reduce((sum, i) => sum + i.price * i.quantity, 0)} ₽\n\n`;
+            message += `*Способ получения:* ${data.delivery_type === 'delivery' ? 'Доставка по КМВ' : 'Самовывоз 24/7'}\n`;
+            if (data.delivery_type === 'delivery') message += `*Адрес доставки:* ${data.address}\n`;
+            else message += `*Филиал самовывоза:* ${currentBranch.city}, ${currentBranch.address}\n`;
             
-            if (data.postcard) message += `*Открытка:* ${data.postcard}\n`;
-            if (data.photo_before) message += `✅ Прислать фото перед отправкой\n`;
+            if (data.postcard) message += `*Текст открытки:* ${data.postcard}\n`;
+            if (data.photo_before) message += `✅ Прислать фото готового букета перед отправкой\n`;
             if (data.anonymous) message += `🕵️ Доставить анонимно\n`;
 
             const whatsappUrl = `https://wa.me/79672020000?text=${encodeURIComponent(message)}`;
@@ -657,6 +807,10 @@
         function closeBranchModal() { branchModal.classList.add('hidden'); }
         function toggleCart() { cartModal.classList.toggle('hidden'); }
         function openCheckout() { 
+            if (cart.length === 0) {
+                showToast('Ваша корзина пуста');
+                return;
+            }
             cartModal.classList.add('hidden');
             checkoutModal.classList.remove('hidden');
         }
@@ -664,19 +818,33 @@
         function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
         function showToast(msg) {
+            const existing = document.getElementById('toast-notification');
+            if (existing) existing.remove();
+
             const toast = document.createElement('div');
-            toast.className = 'fixed top-24 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-2xl text-sm font-bold z-[100] animate-fade-in shadow-xl';
-            toast.innerText = msg;
+            toast.id = 'toast-notification';
+            toast.className = 'fixed top-24 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-2xl text-sm font-bold z-[100] animate-fade-in shadow-2xl border border-slate-800 flex items-center gap-2';
+            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i> ${msg}`;
             document.body.appendChild(toast);
-            setTimeout(() => toast.remove(), 2000);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
         }
 
         // Initial Render
         renderCategories();
         renderProducts();
         renderBranches();
-        document.getElementById('checkout-pickup-branch').innerText = `${currentBranch.city}, ${currentBranch.address}`;
-
+        document.getElementById('checkout-pickup-branch').innerHTML = `
+            <div>
+                <p class="font-bold text-slate-900">${currentBranch.city}, ${currentBranch.address}</p>
+                <p class="text-xs text-slate-500">Круглосуточно 24/7</p>
+            </div>
+            <span class="text-xs font-bold text-primary bg-white px-3 py-1 rounded-xl shadow-sm">Выбрано</span>
+        `;
     </script>
 </body>
 </html>
