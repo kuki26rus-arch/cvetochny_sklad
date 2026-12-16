@@ -152,15 +152,31 @@
                         </div>
                     </div>
 
-                    <!-- Branch Selector Trigger -->
-                    <button id="branch-trigger" class="flex flex-col items-end text-right hover:opacity-80 active:scale-95">
-                        <span class="text-[10px] text-slate-400 uppercase font-bold">Ваш филиал</span>
-                        <div class="flex items-center gap-1 text-sm font-semibold text-slate-700">
-                            <i data-lucide="map-pin" class="w-3 h-3 text-primary"></i>
-                            <span id="current-branch-name">Ессентуки, Буачидзе 1к1</span>
-                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
-                        </div>
-                    </button>
+                    <!-- Branch Selector & Account Button -->
+                    <div class="flex items-center gap-3">
+                        <!-- Account Button (Desktop) -->
+                        <button onclick="openAccountModal()" class="hidden md:flex items-center gap-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3.5 py-2 rounded-2xl text-slate-800 transition-all active:scale-95 shadow-sm">
+                            <i data-lucide="user" class="w-4 h-4 text-primary"></i>
+                            <div class="text-left">
+                                <p class="text-[10px] text-slate-400 uppercase font-bold leading-none">Аккаунт</p>
+                                <p class="text-xs font-bold text-slate-700 leading-tight" id="header-bonus-balance">
+                                    <script>
+                                        document.write(customerProfile ? `${customerProfile.bonuses} бонусов` : 'Войти');
+                                    </script>
+                                </p>
+                            </div>
+                        </button>
+
+                        <!-- Branch Selector Trigger -->
+                        <button id="branch-trigger" class="flex flex-col items-end text-right hover:opacity-80 active:scale-95">
+                            <span class="text-[10px] text-slate-400 uppercase font-bold">Ваш филиал</span>
+                            <div class="flex items-center gap-1 text-sm font-semibold text-slate-700">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-primary"></i>
+                                <span id="current-branch-name">Ессентуки, Буачидзе 1к1</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </div>
+                        </button>
+                    </div>
                 </div>
             </div>
         </header>
@@ -253,7 +269,7 @@
             </div>
         </footer>
 
-        <!-- Bottom Navigation (Mobile) -->
+            <!-- Bottom Navigation (Mobile) -->
         <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-lg border-t border-slate-100 px-6 py-3 flex justify-between items-center z-50 md:hidden safe-bottom shadow-lg">
             <button onclick="scrollToTop()" class="flex flex-col items-center gap-1 text-primary active:scale-95">
                 <i data-lucide="home" class="w-6 h-6"></i>
@@ -268,9 +284,9 @@
                 <span class="text-[10px] font-medium">Корзина</span>
                 <span id="cart-count" class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden animate-fade-in">0</span>
             </button>
-            <button onclick="branchTrigger.click()" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 active:scale-95">
-                <i data-lucide="map-pin" class="w-6 h-6"></i>
-                <span class="text-[10px] font-medium">Филиал</span>
+            <button onclick="openAccountModal()" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 active:scale-95">
+                <i data-lucide="user" class="w-6 h-6"></i>
+                <span class="text-[10px] font-medium">Аккаунт</span>
             </button>
         </nav>
 
@@ -278,7 +294,12 @@
         <div id="branch-modal" class="fixed inset-0 z-[60] hidden">
             <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="closeBranchModal()"></div>
             <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-[36px] p-6 animate-slide-up max-h-[85vh] overflow-y-auto shadow-2xl">
-                <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-6"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
+                    <button onclick="closeBranchModal()" class="p-2 hover:bg-slate-100 rounded-full active:scale-95 absolute right-4 top-4">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
                 <h3 class="text-xl font-bold mb-6 text-center">Выберите филиал на КМВ</h3>
                 <div class="space-y-4 max-w-md mx-auto" id="branch-list">
                     <!-- Branches will be injected here -->
@@ -286,11 +307,31 @@
             </div>
         </div>
 
+        <!-- Account Modal / Profile -->
+        <div id="account-modal" class="fixed inset-0 z-[60] hidden">
+            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="closeAccountModal()"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-slide-up">
+                <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-white">
+                    <div class="flex items-center gap-3">
+                        <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-modal">
+                        <h3 class="text-xl font-bold">Личный кабинет</h3>
+                    </div>
+                    <button onclick="closeAccountModal()" class="p-2 hover:bg-slate-100 rounded-full active:scale-95">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                <div id="account-content" class="flex-grow overflow-y-auto p-6 space-y-6">
+                    <!-- Dynamic Profile & Loyalty content -->
+                </div>
+            </div>
+        </div>
+
         <!-- Quiz Modal -->
         <div id="quiz-modal" class="fixed inset-0 z-[70] hidden overflow-y-auto">
-            <div class="min-h-screen bg-white p-6 flex flex-col animate-fade-in relative">
-                <div class="absolute inset-0 bg-gradient-to-b from-rose-50/50 to-transparent pointer-events-none"></div>
-                <div class="flex items-center justify-between mb-8 relative z-10 max-w-lg mx-auto w-full">
+            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="closeQuiz()"></div>
+            <div class="min-h-screen bg-white p-6 flex flex-col animate-fade-in relative max-w-lg mx-auto rounded-3xl my-auto h-fit shadow-2xl">
+                <div class="absolute inset-0 bg-gradient-to-b from-rose-50/50 to-transparent pointer-events-none rounded-3xl"></div>
+                <div class="flex items-center justify-between mb-8 relative z-10 w-full">
                     <button onclick="closeQuiz()" class="p-2 -ml-2 rounded-full hover:bg-slate-100 active:scale-95">
                         <i data-lucide="x" class="w-6 h-6"></i>
                     </button>
@@ -300,7 +341,7 @@
                     <div class="w-10"></div>
                 </div>
                 
-                <div id="quiz-content" class="flex-grow flex flex-col justify-center max-w-lg mx-auto w-full relative z-10 pb-12">
+                <div id="quiz-content" class="flex-grow flex flex-col justify-center w-full relative z-10 pb-6">
                     <!-- Quiz steps will be injected here -->
                 </div>
             </div>
@@ -327,6 +368,9 @@
                     </div>
                 </div>
                 <div id="cart-footer" class="p-6 border-t border-slate-100 bg-bgSoft hidden">
+                    <div id="cart-loyalty-info" class="mb-4 p-3 bg-white rounded-xl border border-rose-100 text-xs space-y-1">
+                        <!-- Loyalty summary in cart -->
+                    </div>
                     <div class="flex justify-between mb-4">
                         <span class="text-slate-500 font-medium">Итого к оплате:</span>
                         <span id="cart-total" class="text-2xl font-bold text-primary">0 ₽</span>
@@ -341,10 +385,12 @@
 
         <!-- Checkout Modal -->
         <div id="checkout-modal" class="fixed inset-0 z-[70] hidden overflow-y-auto">
-            <div class="min-h-screen bg-white p-6 animate-fade-in">
-                <div class="flex items-center justify-between mb-8 max-w-lg mx-auto">
+            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="closeCheckout()"></div>
+            <div class="min-h-screen bg-white p-6 animate-fade-in relative max-w-lg mx-auto rounded-3xl my-auto h-fit shadow-2xl my-8">
+                <div class="absolute inset-0 bg-gradient-to-b from-rose-50/50 to-transparent pointer-events-none rounded-3xl"></div>
+                <div class="flex items-center justify-between mb-8 relative z-10 w-full">
                     <button onclick="closeCheckout()" class="p-2 -ml-2 rounded-full hover:bg-slate-100 active:scale-95">
-                        <i data-lucide="arrow-left" class="w-6 h-6"></i>
+                        <i data-lucide="x" class="w-6 h-6"></i>
                     </button>
                     <div class="flex items-center gap-2">
                         <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-modal">
@@ -352,7 +398,7 @@
                     <div class="w-10"></div>
                 </div>
                 
-                <form id="checkout-form" class="space-y-6 max-w-lg mx-auto pb-12" onsubmit="handleCheckout(event)">
+                <form id="checkout-form" class="space-y-6 relative z-10 pb-4" onsubmit="handleCheckout(event)">
                     <!-- Delivery Type -->
                     <div class="space-y-3">
                         <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Способ получения</label>
@@ -501,6 +547,99 @@
                 badge: 'Хит',
                 options: [1, 15, 25, 51],
                 basePrice: 250
+            },
+            {
+                id: 9,
+                name: '25 красных роз',
+                price: 4500,
+                oldPrice: 5200,
+                category: 'Розы (поштучно и пачками)',
+                image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=600',
+                badge: 'Хит КМВ',
+                options: [15, 25, 51]
+            },
+            {
+                id: 10,
+                name: '51 роза микс',
+                price: 7900,
+                oldPrice: 9200,
+                category: 'Розы (поштучно и пачками)',
+                image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&q=80&w=600',
+                badge: 'Оптовая цена',
+                options: [25, 51, 101]
+            },
+            {
+                id: 11,
+                name: '101 роза премиум',
+                price: 14500,
+                oldPrice: 17000,
+                category: 'Розы (поштучно и пачками)',
+                image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&q=80&w=600',
+                badge: 'Премиум',
+                options: [51, 101]
+            },
+            {
+                id: 12,
+                name: 'Пионовидные розы Джульетта',
+                price: 4900,
+                oldPrice: 5800,
+                category: 'Букеты по оптовым ценам',
+                image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=600',
+                badge: 'Эксклюзив'
+            },
+            {
+                id: 13,
+                name: 'Гипсофила в коробке',
+                price: 3200,
+                oldPrice: 3800,
+                category: 'Букеты по оптовым ценам',
+                image: 'https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&q=80&w=600',
+                badge: 'Хит 24/7'
+            },
+            {
+                id: 14,
+                name: 'Кустовая хризантема',
+                price: 2100,
+                oldPrice: 2500,
+                category: 'Букеты по оптовым ценам',
+                image: 'https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&q=80&w=600',
+                badge: 'Свежий привоз'
+            },
+            {
+                id: 15,
+                name: 'Эустома с альстромерией',
+                price: 3800,
+                oldPrice: 4400,
+                category: 'Букеты по оптовым ценам',
+                image: 'https://images.unsplash.com/photo-1457089328219-861539ef6b1d?auto=format&fit=crop&q=80&w=600',
+                badge: 'Нежный микс'
+            },
+            {
+                id: 16,
+                name: 'Авторская корзина',
+                price: 6200,
+                oldPrice: 7200,
+                category: 'Букеты в корзинах',
+                image: 'https://images.unsplash.com/photo-1533619239233-6280475a633a?auto=format&fit=crop&q=80&w=600',
+                badge: 'Премиум'
+            },
+            {
+                id: 17,
+                name: 'Нежный букет-комплимент',
+                price: 1500,
+                oldPrice: 1900,
+                category: 'Букеты по оптовым ценам',
+                image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&q=80&w=600',
+                badge: 'Популярное'
+            },
+            {
+                id: 18,
+                name: 'Подарочный набор с игрушкой',
+                price: 3500,
+                oldPrice: 4100,
+                category: 'Парфюмерия и подарки',
+                image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=600',
+                badge: 'Подарок 24/7'
             }
         ];
 
@@ -509,6 +648,178 @@
         let currentCategory = "Все";
         let quizStep = 0;
         let quizAnswers = {};
+
+        // LocalStorage Profile & Loyalty System
+        let customerProfile = JSON.parse(localStorage.getItem('cvetochny_profile')) || null;
+        let orderHistory = JSON.parse(localStorage.getItem('cvetochny_orders')) || [];
+        let useBonusAmount = 0;
+
+        function getLoyaltyTier(totalSpent) {
+            if (totalSpent >= 30000) return { name: 'VIP КМВ', discount: 15, cashback: 12, next: 30000, current: totalSpent };
+            if (totalSpent >= 15000) return { name: 'Золото', discount: 10, cashback: 10, next: 30000, current: totalSpent };
+            if (totalSpent >= 5000) return { name: 'Серебро', discount: 5, cashback: 7, next: 15000, current: totalSpent };
+            return { name: 'Старт', discount: 0, cashback: 5, next: 5000, current: totalSpent };
+        }
+
+        function openAccountModal() {
+            renderAccountContent();
+            document.getElementById('account-modal').classList.remove('hidden');
+        }
+
+        function closeAccountModal() {
+            document.getElementById('account-modal').classList.add('hidden');
+        }
+
+        function saveProfile(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = form.name.value.trim();
+            const phone = form.phone.value.trim();
+            const branch = form.branch.value;
+            const birthdate = form.birthdate.value;
+
+            if (!name || !phone) {
+                showToast('Пожалуйста, заполните имя и телефон');
+                return;
+            }
+
+            const isNew = !customerProfile;
+            customerProfile = {
+                name,
+                phone,
+                branch,
+                birthdate,
+                bonuses: isNew ? 300 : (customerProfile.bonuses || 300),
+                totalSpent: customerProfile ? customerProfile.totalSpent : 0
+            };
+
+            localStorage.setItem('cvetochny_profile', JSON.stringify(customerProfile));
+            renderAccountContent();
+            updateCartUI();
+            showToast(isNew ? 'Профиль создан! Вам начислено 300 бонусов!' : 'Профиль успешно обновлен!');
+        }
+
+        function renderAccountContent() {
+            const container = document.getElementById('account-content');
+            
+            if (!customerProfile) {
+                container.innerHTML = `
+                    <div class="text-center py-6">
+                        <div class="w-16 h-16 bg-rose-100 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="user-plus" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Создайте профиль</h4>
+                        <p class="text-slate-500 text-sm mb-6">Получите <span class="text-primary font-bold">300 приветственных бонусов</span> и накопительную скидку до 15%!</p>
+                        
+                        <form onsubmit="saveProfile(event)" class="space-y-4 text-left">
+                            <div>
+                                <label class="text-xs font-bold text-slate-400 uppercase">Ваше имя</label>
+                                <input type="text" name="name" required placeholder="Анна" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:border-primary outline-none mt-1">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-400 uppercase">Телефон</label>
+                                <input type="tel" name="phone" required placeholder="+7 (900) 000-00-00" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:border-primary outline-none mt-1">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-400 uppercase">Любимый филиал КМВ</label>
+                                <select name="branch" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:border-primary outline-none mt-1">
+                                    ${branches.map(b => `<option value="${b.city}, ${b.address}">${b.city}, ${b.address}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-400 uppercase">Дата рождения / памятная дата</label>
+                                <input type="date" name="birthdate" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:border-primary outline-none mt-1">
+                            </div>
+                            <button type="submit" class="w-full bg-primary text-white py-4 rounded-2xl font-bold shadow-lg shadow-rose-200 active:scale-95 transition-all">
+                                Зарегистрироваться и получить 300 бонусов
+                            </button>
+                        </form>
+                    </div>
+                `;
+            } else {
+                const tier = getLoyaltyTier(customerProfile.totalSpent);
+                const progressPercent = Math.min(100, (customerProfile.totalSpent / tier.next) * 100);
+
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <!-- Profile Card -->
+                        <div class="bg-gradient-to-br from-rose-500 to-primary text-white p-6 rounded-3xl shadow-xl relative overflow-hidden">
+                            <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+                                <i data-lucide="award" class="w-48 h-48"></i>
+                            </div>
+                            <div class="flex justify-between items-start mb-4 relative z-10">
+                                <div>
+                                    <h4 class="text-xl font-bold">${customerProfile.name}</h4>
+                                    <p class="text-rose-100 text-xs">${customerProfile.phone}</p>
+                                </div>
+                                <span class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold">${tier.name}</span>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl flex justify-between items-center relative z-10">
+                                <div>
+                                    <p class="text-[10px] uppercase text-rose-100 font-bold">Бонусный баланс</p>
+                                    <p class="text-2xl font-extrabold">${customerProfile.bonuses} бонусов</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-[10px] uppercase text-rose-100 font-bold">Ваша скидка</p>
+                                    <p class="text-2xl font-extrabold">${tier.discount}%</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <div class="flex justify-between text-xs font-bold mb-2">
+                                <span class="text-slate-600">Уровень: ${tier.name}</span>
+                                <span class="text-primary">Выкуплено: ${customerProfile.totalSpent} ₽</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mb-2">
+                                <div class="bg-primary h-full rounded-full transition-all duration-500" style="width: ${progressPercent}%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-400">Кэшбэк с заказов: ${tier.cashback}% бонусами. До следующего уровня осталось: ${Math.max(0, tier.next - customerProfile.totalSpent)} ₽</p>
+                        </div>
+
+                        <!-- Edit Form -->
+                        <details class="group bg-slate-50 rounded-2xl border border-slate-100 p-4">
+                            <summary class="font-bold text-sm cursor-pointer select-none flex justify-between items-center text-slate-700">
+                                <span>Редактировать профиль</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <form onsubmit="saveProfile(event)" class="space-y-3 mt-4">
+                                <input type="text" name="name" required value="${customerProfile.name}" placeholder="Имя" class="w-full p-3 bg-white border border-slate-200 rounded-xl text-sm outline-none">
+                                <input type="tel" name="phone" required value="${customerProfile.phone}" placeholder="Телефон" class="w-full p-3 bg-white border border-slate-200 rounded-xl text-sm outline-none">
+                                <select name="branch" class="w-full p-3 bg-white border border-slate-200 rounded-xl text-sm outline-none">
+                                    ${branches.map(b => `<option value="${b.city}, ${b.address}" ${customerProfile.branch === `${b.city}, ${b.address}` ? 'selected' : ''}>${b.city}, ${b.address}</option>`).join('')}
+                                </select>
+                                <input type="date" name="birthdate" value="${customerProfile.birthdate || ''}" class="w-full p-3 bg-white border border-slate-200 rounded-xl text-sm outline-none">
+                                <button type="submit" class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold text-xs">Сохранить изменения</button>
+                            </form>
+                        </details>
+
+                        <!-- Order History -->
+                        <div>
+                            <h5 class="font-bold text-sm text-slate-800 mb-3">История заказов (${orderHistory.length})</h5>
+                            ${orderHistory.length === 0 ? `
+                                <p class="text-xs text-slate-400 text-center py-6 bg-slate-50 rounded-2xl">У вас пока нет оформленных заказов</p>
+                            ` : `
+                                <div class="space-y-3 max-h-60 overflow-y-auto">
+                                    ${orderHistory.map((o, idx) => `
+                                        <div class="p-3 bg-slate-50 border border-slate-100 rounded-2xl text-xs space-y-1">
+                                            <div class="flex justify-between font-bold text-slate-800">
+                                                <span>Заказ #${orderHistory.length - idx}</span>
+                                                <span class="text-primary">${o.total} ₽</span>
+                                            </div>
+                                            <p class="text-slate-500">${o.itemsSummary}</p>
+                                            <p class="text-[10px] text-slate-400">${o.date} • ${o.type}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
 
         // UI Functions
         function renderCategories() {
@@ -630,7 +941,14 @@
 
         function updateCartUI() {
             const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            const tier = customerProfile ? getLoyaltyTier(customerProfile.totalSpent) : { discount: 0, cashback: 5 };
+            const discountAmount = Math.round(subtotal * (tier.discount / 100));
+            const maxBonusAllowed = customerProfile ? Math.min(customerProfile.bonuses, Math.round((subtotal - discountAmount) * 0.3)) : 0;
+            
+            if (useBonusAmount > maxBonusAllowed) useBonusAmount = maxBonusAllowed;
+            const finalTotal = Math.max(0, subtotal - discountAmount - useBonusAmount);
             
             const badge = document.getElementById('cart-count');
             badge.innerText = count;
@@ -639,6 +957,7 @@
             const itemsContainer = document.getElementById('cart-items');
             const emptyCart = document.getElementById('empty-cart');
             const footer = document.getElementById('cart-footer');
+            const loyaltyInfo = document.getElementById('cart-loyalty-info');
             
             if (cart.length === 0) {
                 itemsContainer.innerHTML = '';
@@ -648,7 +967,28 @@
             } else {
                 emptyCart.classList.add('hidden');
                 footer.classList.remove('hidden');
-                document.getElementById('cart-total').innerText = `${total} ₽`;
+                document.getElementById('cart-total').innerText = `${finalTotal} ₽`;
+                
+                if (customerProfile) {
+                    loyaltyInfo.innerHTML = `
+                        <div class="flex justify-between font-semibold text-slate-700">
+                            <span>Накопительная скидка (${tier.discount}%):</span>
+                            <span class="text-secondary">-${discountAmount} ₽</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-rose-100">
+                            <span class="text-slate-600">Списать бонусы (доступно: ${customerProfile.bonuses}):</span>
+                            <input type="number" min="0" max="${maxBonusAllowed}" value="${useBonusAmount}" onchange="setBonusUsage(this.value)" class="w-20 p-1 text-center border border-slate-200 rounded-lg text-xs font-bold text-primary outline-none">
+                        </div>
+                        <p class="text-[10px] text-slate-400">Оплата бонусами до 30% от суммы заказа</p>
+                    `;
+                } else {
+                    loyaltyInfo.innerHTML = `
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-600">Хотите скидку до 15% и 300 бонусов?</span>
+                            <button onclick="openAccountModal()" class="text-primary font-bold hover:underline">Войти / Регистрация</button>
+                        </div>
+                    `;
+                }
                 
                 itemsContainer.innerHTML = cart.map(item => `
                     <div class="flex gap-4 items-center bg-slate-50/70 p-3 rounded-2xl border border-slate-100">
@@ -668,6 +1008,11 @@
                     </div>
                 `).join('');
             }
+        }
+
+        function setBonusUsage(val) {
+            useBonusAmount = parseInt(val) || 0;
+            updateCartUI();
         }
 
         function changeQty(id, delta) {
@@ -802,10 +1147,24 @@
         const branchModal = document.getElementById('branch-modal');
         const cartModal = document.getElementById('cart-modal');
         const checkoutModal = document.getElementById('checkout-modal');
+        const accountModal = document.getElementById('account-modal');
+        const quizModal = document.getElementById('quiz-modal');
 
         branchTrigger.onclick = () => branchModal.classList.remove('hidden');
         function closeBranchModal() { branchModal.classList.add('hidden'); }
         function toggleCart() { cartModal.classList.toggle('hidden'); }
+        function openAccountModal() {
+            renderAccountContent();
+            accountModal.classList.remove('hidden');
+        }
+        function closeAccountModal() { accountModal.classList.add('hidden'); }
+        function openQuiz() {
+            quizStep = 0;
+            quizAnswers = {};
+            quizModal.classList.remove('hidden');
+            renderQuizStep();
+        }
+        function closeQuiz() { quizModal.classList.add('hidden'); }
         function openCheckout() { 
             if (cart.length === 0) {
                 showToast('Ваша корзина пуста');
