@@ -2,510 +2,1193 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Удалённый доход с нуля | Наталья Куратор</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Цветочный Склад 24/7 — Доставка цветов на КМВ</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E11D48',
+                        primaryLight: '#F43F5E',
+                        secondary: '#16A34A',
+                        bgMain: '#FFFFFF',
+                        bgSoft: '#FFF7F8',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
     <style>
-        * { font-family: 'Inter', sans-serif; }
-        
         body {
-            background: radial-gradient(circle at center, #0e352c 0%, #061814 100%);
-            background-attachment: fixed;
-            margin: 0;
-            color: white;
-            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+            background-color: #FFFFFF;
+            overflow-x: hidden;
         }
-
-        .card-hover { transition: all 0.4s ease; }
-        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.4); }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        @keyframes slide-up {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); filter: drop-shadow(0 15px 25px rgba(225, 29, 72, 0.2)); }
+            50% { transform: translateY(-10px); filter: drop-shadow(0 24px 34px rgba(225, 29, 72, 0.32)); }
+        }
+        .animate-logo-float {
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+        /* Pointer events none for decorative elements to never block clicks */
+        .decorative-glow, .absolute.inset-0, .absolute.-right-16, .absolute.-left-16 {
+            pointer-events: none !important;
+        }
         
-        .btn-pulse { animation: pulse 2.5s infinite; }
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.4); }
-            50% { box-shadow: 0 0 0 18px rgba(234, 179, 8, 0); }
+        /* Micro-interactions & tactile feedback */
+        button, .category-btn, input, select, textarea, label {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        button:active, .category-btn:active {
+            transform: scale(0.96) !important;
+        }
+        .product-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 32px -8px rgba(225, 29, 72, 0.15), 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+        }
+        .product-card img {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover img {
+            transform: scale(1.04);
         }
 
-        .fade-in { opacity: 0; transform: translateY(35px); transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(234, 179, 8, 0.3);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        /* Responsive logo sizes */
+        .logo-header {
+            height: 64px !important;
+            max-height: 76px !important;
+            width: auto !important;
+            object-fit: contain;
+        }
+        .logo-modal {
+            height: 40px !important;
+            max-height: 48px !important;
+            width: auto !important;
+            object-fit: contain;
+        }
+        .logo-footer {
+            height: 72px !important;
+            max-height: 80px !important;
+            width: auto !important;
+            object-fit: contain;
+            filter: none !important;
+            opacity: 1 !important;
         }
 
-        .gold-border {
-            border: 2px solid rgba(234, 179, 8, 0.3);
-            box-shadow: 0 0 40px rgba(234, 179, 8, 0.15);
+        @media (min-width: 768px) {
+            .logo-header {
+                height: 76px !important;
+            }
         }
-
-        .gold-plaque {
-            background: linear-gradient(135deg, #fde047 0%, #eab308 50%, #b45309 100%);
-            color: #061814;
-            padding: 8px 24px;
-            border-radius: 50px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 20px rgba(234, 179, 8, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            margin-bottom: 2rem;
-            font-size: 0.95rem;
-            letter-spacing: 0.02em;
-        }
-
-        #starsCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        section, footer { 
-            position: relative; 
-            z-index: 10; 
-        }
-
-        /* FAQ Accordion */
-        .faq-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-        }
-        .faq-item.active .faq-content {
-            max-height: 200px;
-        }
-        .faq-item.active .faq-icon {
-            transform: rotate(180deg);
-        }
-
-        /* Floating Button */
-        .floating-tg {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 100;
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, #eab308, #fde047);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 25px rgba(234, 179, 8, 0.4);
-            transition: all 0.3s ease;
-        }
-        .floating-tg:hover {
-            transform: scale(1.1) rotate(5deg);
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="overflow-x-hidden">
-    <!-- Золотые искры через Canvas -->
-    <canvas id="starsCanvas"></canvas>
-
-    <section class="min-h-screen flex items-center relative overflow-hidden">
-        <div class="container mx-auto px-6 py-12 md:py-20 relative z-10">
-            <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-                <div class="text-white order-2 lg:order-1">
-                    <div class="gold-plaque fade-in">
-                        🎄 Время новогодних чудес
-                    </div>
-                    <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-7">
-                        Помогаю выйти на удалённый доход <span class="text-yellow-400">с нуля без опыта</span>
-                    </h1>
-                    <p class="text-xl text-white/90 mb-9 max-w-lg leading-relaxed">
-                        Без вложений, без звонков, без необходимости бросать найм. Уже несколько тысяч человек получили первые доходы вместе со мной.
-                    </p>
-                    <a href="https://t.me/NatashaNeVashaaa?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%83%D1%80%D0%BE%D0%BA%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0" target="_blank" class="btn-pulse inline-block bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-gray-900 font-semibold px-10 py-4.5 rounded-xl text-lg transition-all shadow-lg">
-                        🎁 Забрать бесплатный урок
-                    </a>
-                    
-                    <div class="flex flex-wrap gap-6 md:gap-8 mt-12">
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-yellow-400">3 000+</div>
-                            <div class="text-white/80 text-sm mt-1">довольных учеников</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-yellow-400">от 15к₽</div>
-                            <div class="text-white/80 text-sm mt-1">первый доход</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-yellow-400">24/7</div>
-                            <div class="text-white/80 text-sm mt-1">поддержка</div>
+<body class="font-sans text-slate-900">
+    <!-- App Container -->
+    <div id="app" class="min-h-screen flex flex-col pb-20 md:pb-0">
+        
+        <!-- Header -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-rose-100 shadow-sm">
+            <div class="container mx-auto px-4 py-2">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <!-- Logo & Badge -->
+                    <div class="flex items-center gap-3">
+                        <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-header">
+                        <div>
+                            <h1 class="text-lg font-bold leading-tight text-primary">Цветочный Склад</h1>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-primary px-1.5 py-0.5 rounded">24/7</span>
+                                <span class="text-[10px] font-medium text-slate-500">Оптовые цены КМВ</span>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="flex justify-center lg:justify-end order-1 lg:order-2">
-                    <div class="w-full max-w-[340px] md:max-w-[400px] lg:max-w-[440px] rounded-[32px] shadow-2xl overflow-hidden gold-border p-2 flex items-center justify-center bg-white/5 backdrop-blur-sm">
-                        <img src="photo_2026-12-18_17-37-06.jpg" alt="Наталья" class="w-full h-auto object-contain rounded-[28px] shadow-inner">
+                    <!-- Branch Selector & Account Button -->
+                    <div class="flex items-center gap-3">
+                        <!-- Account Button (Desktop) -->
+                        <button onclick="openAccountModal()" class="hidden md:flex items-center gap-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3.5 py-2 rounded-2xl text-slate-800 transition-all active:scale-95 shadow-sm">
+                            <i data-lucide="user" class="w-4 h-4 text-primary"></i>
+                            <div class="text-left">
+                                <p class="text-[10px] text-slate-400 uppercase font-bold leading-none">Аккаунт</p>
+                                <p class="text-xs font-bold text-slate-700 leading-tight" id="header-bonus-balance">
+                                    <script>
+                                        document.write(customerProfile ? `${customerProfile.bonuses} бонусов` : 'Войти');
+                                    </script>
+                                </p>
+                            </div>
+                        </button>
+
+                        <!-- Branch Selector Trigger -->
+                        <button id="branch-trigger" class="flex flex-col items-end text-right hover:opacity-80 active:scale-95">
+                            <span class="text-[10px] text-slate-400 uppercase font-bold">Ваш филиал</span>
+                            <div class="flex items-center gap-1 text-sm font-semibold text-slate-700">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-primary"></i>
+                                <span id="current-branch-name">Ессентуки, Буачидзе 1к1</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </div>
+                        </button>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Блок «Обо мне» -->
-    <section class="py-20 bg-transparent relative">
-        <div class="container mx-auto px-6">
-            <div class="glass-card p-8 md:p-12 rounded-[32px] fade-in max-w-4xl mx-auto">
-                <h2 class="text-3xl md:text-4xl font-bold mb-8 text-yellow-400">Привет! Меня зовут Наталья.</h2>
-                <div class="space-y-6 text-lg md:text-xl text-white/90 leading-relaxed">
-                    <p>Со мной можно на «ты»😉</p>
-                    <p>Я с открытой душой помогаю женщинам🫂 Обучаю удаленному заработку с телефона с полного нуля. Помогаю начинающим фрилансерам даже в кризис получать прибыль.</p>
-                    <p>С четвертого месяца своей работы я зарабатываю <span class="text-yellow-400 font-bold text-2xl">от миллиона</span>💰</p>
-                    <p>Сейчас мой доход составляет <span class="text-yellow-400 font-bold text-2xl underline decoration-yellow-400/30">10.000.000₽ ЕЖЕМЕСЯЧНО</span>💸</p>
-                    <p>Также я самый востребованный обучающий специалист благодаря тому, что мои ученицы выходят на самые высокие доходы💪🏼</p>
-                    <p class="text-2xl font-bold text-yellow-400 mt-8 pt-6 border-t border-white/10">🤗 Забирай готовое обучение и клиентов, уже ждущих тебя!</p>
                 </div>
             </div>
-        </div>
-    </section>
- 
-    <!-- Блок «А чему вы обучаете?» -->
-    <section class="py-20 bg-transparent relative">
-        <div class="container mx-auto px-6">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 text-yellow-400 fade-in">А чему вы обучаете?</h2>
-            <p class="text-xl text-white/90 mb-12 max-w-3xl mx-auto text-center leading-relaxed fade-in">
-                Я обучаю женщин востребованным онлайн-профессиям, с помощью которых можно стабильно работать и зарабатывать через интернет из любой точки мира.
-            </p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow">
             
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-                <!-- Направления -->
-                <div class="glass-card p-6 rounded-2xl card-hover fade-in flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-2xl">🤖</div>
-                    <div class="font-semibold">Создание чат-ботов</div>
-                </div>
-                <div class="glass-card p-6 rounded-2xl card-hover fade-in flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-2xl">📱</div>
-                    <div class="font-semibold">Продвижение ВКонтакте</div>
-                </div>
-                <div class="glass-card p-6 rounded-2xl card-hover fade-in flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-2xl">🎯</div>
-                    <div class="font-semibold">Таргетированная реклама</div>
-                </div>
-                <div class="glass-card p-6 rounded-2xl card-hover fade-in flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-2xl">🎨</div>
-                    <div class="font-semibold">Дизайн социальных сетей</div>
-                </div>
-                <div class="glass-card p-6 rounded-2xl card-hover fade-in flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-2xl">📦</div>
-                    <div class="font-semibold">Инфографика для маркетплейсов</div>
-                </div>
-                <div class="glass-card p-6 rounded-2xl card-hover fade-in flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-2xl">🎬</div>
-                    <div class="font-semibold">Монтаж видео</div>
-                </div>
-                <div class="glass-card p-6 rounded-2xl card-hover fade-in flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-2xl">🧠</div>
-                    <div class="font-semibold">Создание фото и видео через нейросети</div>
-                </div>
-                <div class="glass-card p-6 rounded-2xl card-hover fade-in flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-2xl">✨</div>
-                    <div class="font-semibold text-white/70">И другие актуальные онлайн-специальности</div>
-                </div>
-            </div>
+            <!-- Hero Banner -->
+            <section class="bg-bgSoft px-4 py-8 md:py-12 animate-fade-in relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-rose-100/50 via-transparent to-rose-50/30 pointer-events-none"></div>
+                <div class="container mx-auto relative z-10">
+                    <div class="bg-white rounded-[36px] p-8 md:p-12 shadow-xl shadow-rose-100/40 border border-rose-100/80 relative overflow-hidden text-center flex flex-col items-center">
+                        <div class="absolute -right-16 -top-16 w-64 h-64 bg-rose-200/30 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-rose-300/20 rounded-full blur-3xl pointer-events-none"></div>
+                        
+                        <!-- Large Floating Logo -->
+                        <div class="mb-6 relative z-10 animate-logo-float">
+                            <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-hero">
+                        </div>
 
-            <div class="max-w-4xl mx-auto glass-card p-8 rounded-3xl border-l-4 border-yellow-400 fade-in bg-yellow-400/5">
-                <p class="text-lg md:text-xl text-white/95 leading-relaxed italic">
-                    «Каждой своей ученице я индивидуально подбираю ту специальность, которая будет действительно по душе — чтобы обучение давалось легко, работа приносила удовольствие, а доход соответствовал вашим целям.»
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Блок «Отзывы» -->
-    <section class="py-20 bg-transparent relative overflow-hidden">
-        <div class="container mx-auto px-6">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 fade-in">Результаты моих учениц</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Карточка 1 -->
-                <div class="glass-card p-6 rounded-2xl card-hover fade-in">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-yellow-400 font-bold text-xl">Е</div>
-                        <div>
-                            <div class="font-bold text-lg">Елена Р.</div>
-                            <div class="text-yellow-400 text-sm font-semibold">+6.100₽ за день</div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-primary bg-rose-50 px-3 py-1 rounded-full mb-3 shadow-sm border border-rose-100">Сеть складов цветов №1 на КМВ</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold mb-3 text-slate-900 tracking-tight">Цветочный Склад 24/7</h2>
+                        <p class="text-slate-600 text-base md:text-lg mb-8 max-w-xl mx-auto leading-relaxed">Свежие цветы прямо с плантаций круглосуточно с доставкой по Ессентукам, Пятигорску и всей КМВ по оптовым ценам.</p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center">
+                            <button onclick="openQuiz()" class="bg-primary hover:bg-primaryLight text-white px-8 py-4 rounded-2xl font-bold transition-all flex items-center justify-center gap-3 shadow-xl shadow-rose-200/60 active:scale-95 text-base">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                Подобрать букет
+                            </button>
+                            <a href="#product-grid" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-8 py-4 rounded-2xl font-bold transition-all flex items-center justify-center gap-2 active:scale-95 text-base">
+                                <i data-lucide="grid" class="w-5 h-5 text-slate-600"></i>
+                                Смотреть каталог
+                            </a>
                         </div>
                     </div>
-                    <p class="text-white/80 text-sm leading-relaxed mb-6 italic">«За мои услуги по дизайну сообщества ВК и Нейро-Видео. Хоть и выходной, но успеваю поработать 💙»</p>
-                    <img src="photo_2026-12-18_16-39-47.jpg" alt="Отзыв Елены" class="w-full h-auto object-contain rounded-xl border border-white/10">
                 </div>
-                <!-- Карточка 2 -->
-                <div class="glass-card p-6 rounded-2xl card-hover fade-in">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-yellow-400 font-bold text-xl">М</div>
-                        <div>
-                            <div class="font-bold text-lg">Мария И.</div>
-                            <div class="text-yellow-400 text-sm font-semibold">+4.500₽ сегодня</div>
+            </section>
+
+            <!-- Quiz Banner Promo (Secondary) -->
+            <section class="px-4 py-4">
+                <div class="container mx-auto">
+                    <div class="bg-gradient-to-r from-rose-500 to-primary text-white rounded-3xl p-6 shadow-md relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="absolute -right-10 -bottom-10 opacity-15 pointer-events-none">
+                            <i data-lucide="flower-2" class="w-48 h-48 text-white"></i>
                         </div>
-                    </div>
-                    <p class="text-white/80 text-sm leading-relaxed mb-6 italic">«Услуги дизайна. Даже в воскресенье карта в плюсе, спасибо проекту за такие возможности! 🔥»</p>
-                    <img src="photo_2026-12-18_16-39-45.jpg" alt="Отзыв Марии" class="w-full h-auto object-contain rounded-xl border border-white/10">
-                </div>
-                <!-- Карточка 3 -->
-                <div class="glass-card p-6 rounded-2xl card-hover fade-in">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-12 h-12 rounded-full bg-yellow-400/20 flex items-center justify-center text-yellow-400 font-bold text-xl">К</div>
-                        <div>
-                            <div class="font-bold text-lg">Кристина Р.</div>
-                            <div class="text-yellow-400 text-sm font-semibold">510.230₽ за месяц</div>
+                        <div class="relative z-10 text-center md:text-left">
+                            <h3 class="text-xl font-bold mb-1">Нужна помощь с выбором букета?</h3>
+                            <p class="text-rose-100 text-sm">Пройдите быстрый квиз и получите идеальную композицию под ваш бюджет за 30 секунд</p>
                         </div>
+                        <button onclick="openQuiz()" class="relative z-10 bg-white text-primary hover:bg-rose-50 px-6 py-3 rounded-2xl font-bold transition-all flex items-center gap-2 shadow-lg whitespace-nowrap active:scale-95">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-primary"></i>
+                            Запустить квиз
+                        </button>
                     </div>
-                    <p class="text-white/80 text-sm leading-relaxed mb-6 italic">«Несколько месяцев назад и подумать не могла, что студентке можно зарабатывать вот так удаленно...»</p>
-                    <img src="photo_2026-12-18_16-39-49.jpg" alt="Результат Кристины" class="w-full h-auto object-contain rounded-xl border border-white/10">
                 </div>
-            </div>
-        </div>
-    </section>
+            </section>
 
-    <!-- 1. Блок «Почему мне доверяют сотни учениц» -->
-    <section class="py-20 bg-transparent">
-        <div class="container mx-auto px-6">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 fade-in">Почему мне доверяют сотни учениц</h2>
-            <div class="grid md:grid-cols-3 gap-8 mb-16">
-                <div class="glass-card p-8 rounded-2xl card-hover fade-in">
-                    <div class="text-4xl font-bold text-yellow-400 mb-4">С 0 до 35 🍋</div>
-                    <p class="text-white/80">Заработала за год на удалёнке, начав с абсолютного нуля в декрете.</p>
+            <!-- Categories -->
+            <section class="py-6 overflow-x-auto no-scrollbar animate-fade-in">
+                <div id="category-list" class="flex gap-3 px-4 min-w-max container mx-auto">
+                    <!-- Categories will be injected here -->
                 </div>
-                <div class="glass-card p-8 rounded-2xl card-hover fade-in">
-                    <div class="text-4xl font-bold text-yellow-400 mb-4">Магистр миллионов</div>
-                    <p class="text-white/80">Моя авторская система, которая превращает простые действия в стабильный доход.</p>
-                </div>
-                <div class="glass-card p-8 rounded-2xl card-hover fade-in">
-                    <div class="text-4xl font-bold text-yellow-400 mb-4">С телефона</div>
-                    <p class="text-white/80">Работаю и обучаю без необходимости покупать дорогой ноутбук.</p>
-                </div>
-            </div>
-            <div class="max-w-4xl mx-auto glass-card p-10 rounded-3xl border-l-4 border-yellow-400 fade-in">
-                <h3 class="text-2xl font-bold mb-4 text-yellow-400">Побег из ада во фриланс</h3>
-                <p class="text-lg text-white/90 leading-relaxed italic">
-                    «Я знаю, что такое считать копейки и бояться завтрашнего дня. Мой путь — это не просто про деньги, это про свободу. Я создала систему "Побег из ада", чтобы каждая женщина могла перестать зависеть от обстоятельств и начать жить так, как она мечтает.»
-                </p>
-                <p class="mt-4 font-semibold">— Наталья, основатель проекта</p>
-            </div>
-        </div>
-    </section>
+            </section>
 
-    <!-- 2. Блок «Как проходит путь к доходу» -->
-    <section class="py-20 bg-transparent relative">
-        <div class="container mx-auto px-6">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 fade-in">Как проходит путь к доходу</h2>
-            <div class="grid md:grid-cols-3 gap-10">
-                <div class="relative glass-card p-10 rounded-2xl card-hover fade-in">
-                    <div class="absolute -top-6 -left-4 text-6xl font-black text-yellow-400/20">01</div>
-                    <h3 class="text-xl font-bold mb-4 text-yellow-400">Первый шаг</h3>
-                    <p class="text-white/80">Переходите в бесплатный бот и получаете вводный урок, где я по полочкам раскладываю суть работы.</p>
+            <!-- Product Grid -->
+            <section class="px-4 py-4 mb-12">
+                <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 container mx-auto">
+                    <!-- Products will be injected here -->
                 </div>
-                <div class="relative glass-card p-10 rounded-2xl card-hover fade-in">
-                    <div class="absolute -top-6 -left-4 text-6xl font-black text-yellow-400/20">02</div>
-                    <h3 class="text-xl font-bold mb-4 text-yellow-400">Выбор пути</h3>
-                    <p class="text-white/80">Выбираете подходящую профессию. Я даю личную поддержку и помогаю не совершить ошибок новичка.</p>
-                </div>
-                <div class="relative glass-card p-10 rounded-2xl card-hover fade-in">
-                    <div class="absolute -top-6 -left-4 text-6xl font-black text-yellow-400/20">03</div>
-                    <h3 class="text-xl font-bold mb-4 text-yellow-400">Результат</h3>
-                    <p class="text-white/80">Берете первые заказы прямо с телефона и выводите честно заработанные деньги на свою карту.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+            </section>
+        </main>
 
-    <!-- 3. Блок «Частые вопросы» -->
-    <section class="py-20 bg-transparent">
-        <div class="container mx-auto px-6 max-w-3xl">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 fade-in">Частые вопросы</h2>
-            <div class="space-y-4">
-                <div class="faq-item glass-card rounded-xl overflow-hidden fade-in">
-                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-white/5 transition-colors" onclick="toggleFaq(this)">
-                        <span class="text-lg font-semibold">А если нет опыта и компьютера?</span>
-                        <svg class="faq-icon w-6 h-6 text-yellow-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        <!-- Footer -->
+        <footer class="bg-slate-900 text-white pt-12 pb-24 md:pb-12 border-t border-slate-800">
+            <div class="container mx-auto px-4 flex flex-col items-center text-center">
+                <div class="mb-4">
+                    <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-footer">
+                </div>
+                <h3 class="text-xl font-bold mb-2">Цветочный Склад 24/7</h3>
+                <p class="text-slate-400 text-sm max-w-md mb-6">Круглосуточная оптово-розничная доставка свежих цветов на Кавказских Минеральных Водах.</p>
+                <div class="flex gap-4 mb-8">
+                    <a href="https://wa.me/79062848180" target="_blank" class="w-10 h-10 bg-slate-800 hover:bg-primary rounded-xl flex items-center justify-center transition-colors">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </a>
+                    <a href="tel:+79062848180" class="w-10 h-10 bg-slate-800 hover:bg-primary rounded-xl flex items-center justify-center transition-colors">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </a>
+                </div>
+                <p class="text-xs text-slate-500">© 2026 Цветочный Склад 24/7. Все права защищены.</p>
+            </div>
+        </footer>
+
+            <!-- Bottom Navigation (Mobile) -->
+        <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-lg border-t border-slate-100 px-6 py-3 flex justify-between items-center z-50 md:hidden safe-bottom shadow-lg">
+            <button onclick="scrollToTop()" class="flex flex-col items-center gap-1 text-primary active:scale-95">
+                <i data-lucide="home" class="w-6 h-6"></i>
+                <span class="text-[10px] font-bold">Главная</span>
+            </button>
+            <button onclick="document.getElementById('product-grid').scrollIntoView({behavior: 'smooth'})" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 active:scale-95">
+                <i data-lucide="search" class="w-6 h-6"></i>
+                <span class="text-[10px] font-medium">Каталог</span>
+            </button>
+            <button onclick="toggleCart()" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 relative active:scale-95">
+                <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                <span class="text-[10px] font-medium">Корзина</span>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden animate-fade-in">0</span>
+            </button>
+            <button onclick="openAccountModal()" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 active:scale-95">
+                <i data-lucide="user" class="w-6 h-6"></i>
+                <span class="text-[10px] font-medium">Аккаунт</span>
+            </button>
+        </nav>
+
+        <!-- Branch Modal -->
+        <div id="branch-modal" class="fixed inset-0 z-[60] hidden">
+            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="closeBranchModal()"></div>
+            <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-[36px] p-6 animate-slide-up max-h-[85vh] overflow-y-auto shadow-2xl">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
+                    <button onclick="closeBranchModal()" class="p-2 hover:bg-slate-100 rounded-full active:scale-95 absolute right-4 top-4">
+                        <i data-lucide="x" class="w-6 h-6"></i>
                     </button>
-                    <div class="faq-content">
-                        <div class="p-6 pt-0 text-white/70 border-t border-white/10">
-                            Это абсолютно не проблема! 90% моих учениц начинают с полного нуля. Всё обучение адаптировано для работы со смартфона. Вам понадобится только доступ в интернет и 2-3 часа свободного времени в день.
-                        </div>
-                    </div>
                 </div>
-
-                <div class="faq-item glass-card rounded-xl overflow-hidden fade-in">
-                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-white/5 transition-colors" onclick="toggleFaq(this)">
-                        <span class="text-lg font-semibold">Это не пирамида и не ставки?</span>
-                        <svg class="faq-icon w-6 h-6 text-yellow-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                    </button>
-                    <div class="faq-content">
-                        <div class="p-6 pt-0 text-white/70 border-t border-white/10">
-                            Ни в коем случае. Мы занимаемся реальными интернет-профессиями: администрирование, дизайн, работа с текстами и маркетплейсами. Вы получаете деньги за выполненную работу от реальных заказчиков, а не за "привод друзей".
-                        </div>
-                    </div>
-                </div>
-
-                <div class="faq-item glass-card rounded-xl overflow-hidden fade-in">
-                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-white/5 transition-colors" onclick="toggleFaq(this)">
-                        <span class="text-lg font-semibold">А вдруг не получится?</span>
-                        <svg class="faq-icon w-6 h-6 text-yellow-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                    </button>
-                    <div class="faq-content">
-                        <div class="p-6 pt-0 text-white/70 border-t border-white/10">
-                            Я предоставляю пошаговые инструкции и личную поддержку. Если вы будете выполнять задания и следовать рекомендациям, результат неизбежен. Главное — ваше желание изменить свою жизнь.
-                        </div>
-                    </div>
+                <h3 class="text-xl font-bold mb-6 text-center">Выберите филиал на КМВ</h3>
+                <div class="space-y-4 max-w-md mx-auto" id="branch-list">
+                    <!-- Branches will be injected here -->
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- 4. Финальный блок связи -->
-    <section class="py-24 relative overflow-hidden">
-        <div class="container mx-auto px-6 text-center relative z-10">
-            <h2 class="text-4xl md:text-5xl font-bold text-white mb-9 fade-in">Готова начать свой побег во фриланс?</h2>
-            <p class="text-xl text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed fade-in">
-                Сделай первый шаг к свободе прямо сейчас. Выбери любой удобный способ связи:
-            </p>
-            <div class="flex flex-col md:flex-row justify-center items-center gap-6 fade-in">
-                <a href="https://lcvr.net/nK3p" target="_blank" class="w-full md:w-auto min-w-[240px] bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-gray-900 font-bold px-8 py-5 rounded-2xl text-lg transition-all shadow-xl hover:scale-105">
-                    🚀 Запустить чат-бот
-                </a>
-                <a href="https://t.me/pobeg_iz_ada_vo_freelans" target="_blank" class="w-full md:w-auto min-w-[240px] glass-card hover:bg-white/10 text-white font-bold px-8 py-5 rounded-2xl text-lg transition-all shadow-xl hover:scale-105 border-yellow-400/50">
-                    📢 Telegram-канал
-                </a>
-                <a href="https://t.me/NatashaNeVashaaa" target="_blank" class="w-full md:w-auto min-w-[240px] bg-white text-gray-900 font-bold px-8 py-5 rounded-2xl text-lg transition-all shadow-xl hover:scale-105">
-                    💬 Написать в личку
-                </a>
+        <!-- Account Modal / Profile -->
+        <div id="account-modal" class="fixed inset-0 z-[60] hidden">
+            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="closeAccountModal()"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-slide-up">
+                <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-white">
+                    <div class="flex items-center gap-3">
+                        <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-modal">
+                        <h3 class="text-xl font-bold">Личный кабинет</h3>
+                    </div>
+                    <button onclick="closeAccountModal()" class="p-2 hover:bg-slate-100 rounded-full active:scale-95">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                <div id="account-content" class="flex-grow overflow-y-auto p-6 space-y-6">
+                    <!-- Dynamic Profile & Loyalty content -->
+                </div>
             </div>
         </div>
-    </section>
 
-    <!-- Плавающая кнопка TG -->
-    <a href="https://t.me/NatashaNeVashaaa" target="_blank" class="floating-tg">
-        <svg class="w-8 h-8 text-gray-900" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.11.02-1.93 1.23-5.46 3.62-.51.35-.98.52-1.4.51-.46-.01-1.35-.26-2.01-.48-.81-.27-1.45-.42-1.39-.89.03-.24.36-.49.99-.74 3.87-1.68 6.45-2.79 7.74-3.32 3.68-1.53 4.44-1.8 4.94-1.81.11 0 .35.03.5.16.13.11.17.26.18.37.01.07.01.21 0 .33z"/>
-        </svg>
-    </a>
-
-    <footer class="py-12 border-t border-white/5">
-        <div class="container mx-auto px-6 text-center text-white/40 text-sm">
-            <p>© 2026 Наталья | Побег из ада во фриланс</p>
-            <p class="mt-2 italic">Luxury Remote Education & Support</p>
+        <!-- Quiz Modal -->
+        <div id="quiz-modal" class="fixed inset-0 z-[70] hidden overflow-y-auto">
+            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="closeQuiz()"></div>
+            <div class="min-h-screen bg-white p-6 flex flex-col animate-fade-in relative max-w-lg mx-auto rounded-3xl my-auto h-fit shadow-2xl">
+                <div class="absolute inset-0 bg-gradient-to-b from-rose-50/50 to-transparent pointer-events-none rounded-3xl"></div>
+                <div class="flex items-center justify-between mb-8 relative z-10 w-full">
+                    <button onclick="closeQuiz()" class="p-2 -ml-2 rounded-full hover:bg-slate-100 active:scale-95">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-quiz">
+                    </div>
+                    <div class="w-10"></div>
+                </div>
+                
+                <div id="quiz-content" class="flex-grow flex flex-col justify-center w-full relative z-10 pb-6">
+                    <!-- Quiz steps will be injected here -->
+                </div>
+            </div>
         </div>
-    </footer>
+
+        <!-- Cart Sidebar/Modal -->
+        <div id="cart-modal" class="fixed inset-0 z-[60] hidden">
+            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="toggleCart()"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-slide-up">
+                <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-white">
+                    <div class="flex items-center gap-3">
+                        <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-modal">
+                        <h3 class="text-xl font-bold">Корзина</h3>
+                    </div>
+                    <button onclick="toggleCart()" class="p-2 hover:bg-slate-100 rounded-full active:scale-95">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-6">
+                    <!-- Cart items will be injected here -->
+                    <div id="empty-cart" class="flex flex-col items-center justify-center h-full text-slate-400 py-12">
+                        <i data-lucide="shopping-bag" class="w-16 h-16 mb-4 opacity-20"></i>
+                        <p class="font-medium">В корзине пока пусто</p>
+                    </div>
+                </div>
+                <div id="cart-footer" class="p-6 border-t border-slate-100 bg-bgSoft hidden">
+                    <div id="cart-loyalty-info" class="mb-4 p-3 bg-white rounded-xl border border-rose-100 text-xs space-y-1">
+                        <!-- Loyalty summary in cart -->
+                    </div>
+                    <div class="flex justify-between mb-4">
+                        <span class="text-slate-500 font-medium">Итого к оплате:</span>
+                        <span id="cart-total" class="text-2xl font-bold text-primary">0 ₽</span>
+                    </div>
+                    <button onclick="openCheckout()" class="w-full bg-primary hover:bg-primaryLight text-white py-4 rounded-2xl font-bold shadow-lg shadow-rose-200 active:scale-95 text-base flex items-center justify-center gap-2">
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        Оформить заказ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Modal -->
+        <div id="checkout-modal" class="fixed inset-0 z-[70] hidden overflow-y-auto">
+            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="closeCheckout()"></div>
+            <div class="min-h-screen bg-white p-6 animate-fade-in relative max-w-lg mx-auto rounded-3xl my-auto h-fit shadow-2xl my-8">
+                <div class="absolute inset-0 bg-gradient-to-b from-rose-50/50 to-transparent pointer-events-none rounded-3xl"></div>
+                <div class="flex items-center justify-between mb-8 relative z-10 w-full">
+                    <button onclick="closeCheckout()" class="p-2 -ml-2 rounded-full hover:bg-slate-100 active:scale-95">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <img src="logo.png" alt="Цветочный Склад 24/7" class="logo-modal">
+                    </div>
+                    <div class="w-10"></div>
+                </div>
+                
+                <form id="checkout-form" class="space-y-6 relative z-10 pb-4" onsubmit="handleCheckout(event)">
+                    <!-- Delivery Type -->
+                    <div class="space-y-3">
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Способ получения</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="relative flex items-center justify-center p-4 border-2 border-primary bg-rose-50 rounded-2xl cursor-pointer transition-all active:scale-95" id="label-delivery">
+                                <input type="radio" name="delivery_type" value="delivery" checked class="hidden" onchange="toggleDeliveryFields(true)">
+                                <span class="font-bold text-primary">Доставка по КМВ</span>
+                            </label>
+                            <label class="relative flex items-center justify-center p-4 border-2 border-slate-100 rounded-2xl cursor-pointer transition-all active:scale-95" id="label-pickup">
+                                <input type="radio" name="delivery_type" value="pickup" class="hidden" onchange="toggleDeliveryFields(false)">
+                                <span class="font-bold text-slate-600">Самовывоз 24/7</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <div id="delivery-fields" class="space-y-3">
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Адрес доставки</label>
+                        <input type="text" name="address" placeholder="Город, улица, дом, кв" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                    </div>
+
+                    <!-- Pickup Branch -->
+                    <div id="pickup-fields" class="space-y-3 hidden">
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Выбранный филиал</label>
+                        <div class="p-4 bg-rose-50/50 border border-rose-100 rounded-2xl font-medium text-slate-800 flex items-center justify-between" id="checkout-pickup-branch">
+                            <!-- Current branch will be here -->
+                        </div>
+                    </div>
+
+                    <!-- Postcard -->
+                    <div class="space-y-3">
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Текст для открытки (бесплатно)</label>
+                        <textarea name="postcard" placeholder="Напишите теплые пожелания..." rows="3" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none resize-none transition-all"></textarea>
+                    </div>
+
+                    <!-- Options -->
+                    <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <label class="flex items-center gap-3 cursor-pointer select-none">
+                            <input type="checkbox" name="photo_before" class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary">
+                            <span class="text-sm font-medium text-slate-700">Прислать фото готового букета перед отправкой</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer select-none">
+                            <input type="checkbox" name="anonymous" class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary">
+                            <span class="text-sm font-medium text-slate-700">Доставить анонимно (не говорить от кого)</span>
+                        </label>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-primary hover:bg-primaryLight text-white py-4 rounded-2xl font-bold shadow-xl shadow-rose-200 flex items-center justify-center gap-3 active:scale-95 text-base transition-all">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            Заказать через WhatsApp
+                        </button>
+                        <p class="text-center text-[11px] text-slate-400 mt-4">Нажимая кнопку, вы перейдете в WhatsApp для подтверждения заказа с менеджером</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
 
     <script>
-        // FAQ Toggle Logic
-        function toggleFaq(button) {
-            const item = button.parentElement;
-            const isActive = item.classList.contains('active');
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Data
+        const branches = [
+            { id: 1, city: 'Ессентуки', address: 'ул. Буачидзе 1к1', phone: '+7 (906) 284-81-80' },
+            { id: 2, city: 'Ессентуки', address: 'ул. Октябрьская 390', phone: '+7 (906) 284-81-80' },
+            { id: 3, city: 'Ессентуки', address: 'ул. Анджиевского 33', phone: '+7 (906) 284-81-80' },
+            { id: 4, city: 'Пятигорск', address: 'ул. Октябрьская 46', phone: '+7 (906) 284-81-80' }
+        ];
+
+        const categories = [
+            "Все", "Букеты по оптовым ценам", "Розы (поштучно и пачками)", "Букеты в корзинах", "Комнатные растения", "Шары и мягкие игрушки", "Парфюмерия и подарки"
+        ];
+
+        const products = [
+            {
+                id: 1,
+                name: 'Букет "Малиновый рассвет"',
+                price: 2450,
+                oldPrice: 3200,
+                category: 'Букеты по оптовым ценам',
+                image: 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&q=80&w=600',
+                badge: 'Хит 24/7',
+                options: [15, 25, 51]
+            },
+            {
+                id: 2,
+                name: 'Роза Эквадор (Красная)',
+                price: 180,
+                category: 'Розы (поштучно и пачками)',
+                image: 'https://images.unsplash.com/photo-1548610762-7c6afe24c261?auto=format&fit=crop&q=80&w=600',
+                badge: 'Оптовая цена',
+                options: [1, 15, 25, 51],
+                basePrice: 180
+            },
+            {
+                id: 3,
+                name: 'Корзина "Нежность"',
+                price: 4800,
+                category: 'Букеты в корзинах',
+                image: 'https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&q=80&w=600',
+                badge: 'Премиум'
+            },
+            {
+                id: 4,
+                name: 'Орхидея Фаленопсис',
+                price: 1650,
+                category: 'Комнатные растения',
+                image: 'https://images.unsplash.com/photo-1566117204111-7c5fd47c2967?auto=format&fit=crop&q=80&w=600',
+                badge: 'В наличии'
+            },
+            {
+                id: 5,
+                name: 'Мишка Тедди (40см)',
+                price: 2100,
+                category: 'Шары и мягкие игрушки',
+                image: 'https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&q=80&w=600',
+                badge: 'Популярное'
+            },
+            {
+                id: 6,
+                name: 'Букет "Белое облако"',
+                price: 3100,
+                oldPrice: 3900,
+                category: 'Букеты по оптовым ценам',
+                image: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&q=80&w=600',
+                badge: 'Оптовая цена',
+                options: [15, 25, 51]
+            },
+            {
+                id: 7,
+                name: 'Набор "Французский сад"',
+                price: 5500,
+                category: 'Парфюмерия и подарки',
+                image: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&q=80&w=600',
+                badge: 'Новинка'
+            },
+            {
+                id: 8,
+                name: 'Роза Пионовидная',
+                price: 250,
+                category: 'Розы (поштучно и пачками)',
+                image: 'https://images.unsplash.com/photo-1559563458-527698bf5295?auto=format&fit=crop&q=80&w=600',
+                badge: 'Хит',
+                options: [1, 15, 25, 51],
+                basePrice: 250
+            },
+            {
+                id: 9,
+                name: '25 красных роз',
+                price: 4500,
+                oldPrice: 5200,
+                category: 'Розы (поштучно и пачками)',
+                image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=600',
+                badge: 'Хит КМВ',
+                options: [15, 25, 51]
+            },
+            {
+                id: 10,
+                name: '51 роза микс',
+                price: 7900,
+                oldPrice: 9200,
+                category: 'Розы (поштучно и пачками)',
+                image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&q=80&w=600',
+                badge: 'Оптовая цена',
+                options: [25, 51, 101]
+            },
+            {
+                id: 11,
+                name: '101 роза премиум',
+                price: 14500,
+                oldPrice: 17000,
+                category: 'Розы (поштучно и пачками)',
+                image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&q=80&w=600',
+                badge: 'Премиум',
+                options: [51, 101]
+            },
+            {
+                id: 12,
+                name: 'Пионовидные розы Джульетта',
+                price: 4900,
+                oldPrice: 5800,
+                category: 'Букеты по оптовым ценам',
+                image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=600',
+                badge: 'Эксклюзив'
+            },
+            {
+                id: 13,
+                name: 'Гипсофила в коробке',
+                price: 3200,
+                oldPrice: 3800,
+                category: 'Букеты по оптовым ценам',
+                image: 'https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&q=80&w=600',
+                badge: 'Хит 24/7'
+            },
+            {
+                id: 14,
+                name: 'Кустовая хризантема',
+                price: 2100,
+                oldPrice: 2500,
+                category: 'Букеты по оптовым ценам',
+                image: 'https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&q=80&w=600',
+                badge: 'Свежий привоз'
+            },
+            {
+                id: 15,
+                name: 'Эустома с альстромерией',
+                price: 3800,
+                oldPrice: 4400,
+                category: 'Букеты по оптовым ценам',
+                image: 'https://images.unsplash.com/photo-1457089328219-861539ef6b1d?auto=format&fit=crop&q=80&w=600',
+                badge: 'Нежный микс'
+            },
+            {
+                id: 16,
+                name: 'Авторская корзина',
+                price: 6200,
+                oldPrice: 7200,
+                category: 'Букеты в корзинах',
+                image: 'https://images.unsplash.com/photo-1533619239233-6280475a633a?auto=format&fit=crop&q=80&w=600',
+                badge: 'Премиум'
+            },
+            {
+                id: 17,
+                name: 'Нежный букет-комплимент',
+                price: 1500,
+                oldPrice: 1900,
+                category: 'Букеты по оптовым ценам',
+                image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&q=80&w=600',
+                badge: 'Популярное'
+            },
+            {
+                id: 18,
+                name: 'Подарочный набор с игрушкой',
+                price: 3500,
+                oldPrice: 4100,
+                category: 'Парфюмерия и подарки',
+                image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=600',
+                badge: 'Подарок 24/7'
+            }
+        ];
+
+        let cart = [];
+        let currentBranch = branches[0];
+        let currentCategory = "Все";
+        let quizStep = 0;
+        let quizAnswers = {};
+
+        // LocalStorage Profile & Loyalty System
+        let customerProfile = JSON.parse(localStorage.getItem('cvetochny_profile')) || null;
+        let orderHistory = JSON.parse(localStorage.getItem('cvetochny_orders')) || [];
+        let useBonusAmount = 0;
+
+        function getLoyaltyTier(totalSpent) {
+            if (totalSpent >= 30000) return { name: 'VIP КМВ', discount: 15, cashback: 12, next: 30000, current: totalSpent };
+            if (totalSpent >= 15000) return { name: 'Золото', discount: 10, cashback: 10, next: 30000, current: totalSpent };
+            if (totalSpent >= 5000) return { name: 'Серебро', discount: 5, cashback: 7, next: 15000, current: totalSpent };
+            return { name: 'Старт', discount: 0, cashback: 5, next: 5000, current: totalSpent };
+        }
+
+        function openAccountModal() {
+            renderAccountContent();
+            document.getElementById('account-modal').classList.remove('hidden');
+        }
+
+        function closeAccountModal() {
+            document.getElementById('account-modal').classList.add('hidden');
+        }
+
+        function saveProfile(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = form.name.value.trim();
+            const phone = form.phone.value.trim();
+            const branch = form.branch.value;
+            const birthdate = form.birthdate.value;
+
+            if (!name || !phone) {
+                showToast('Пожалуйста, заполните имя и телефон');
+                return;
+            }
+
+            const isNew = !customerProfile;
+            customerProfile = {
+                name,
+                phone,
+                branch,
+                birthdate,
+                bonuses: isNew ? 300 : (customerProfile.bonuses || 300),
+                totalSpent: customerProfile ? customerProfile.totalSpent : 0
+            };
+
+            localStorage.setItem('cvetochny_profile', JSON.stringify(customerProfile));
+            renderAccountContent();
+            updateCartUI();
+            showToast(isNew ? 'Профиль создан! Вам начислено 300 бонусов!' : 'Профиль успешно обновлен!');
+        }
+
+        function renderAccountContent() {
+            const container = document.getElementById('account-content');
             
-            // Close all items
-            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!customerProfile) {
+                container.innerHTML = `
+                    <div class="text-center py-6">
+                        <div class="w-16 h-16 bg-rose-100 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="user-plus" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Создайте профиль</h4>
+                        <p class="text-slate-500 text-sm mb-6">Получите <span class="text-primary font-bold">300 приветственных бонусов</span> и накопительную скидку до 15%!</p>
+                        
+                        <form onsubmit="saveProfile(event)" class="space-y-4 text-left">
+                            <div>
+                                <label class="text-xs font-bold text-slate-400 uppercase">Ваше имя</label>
+                                <input type="text" name="name" required placeholder="Анна" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:border-primary outline-none mt-1">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-400 uppercase">Телефон</label>
+                                <input type="tel" name="phone" required placeholder="+7 (900) 000-00-00" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:border-primary outline-none mt-1">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-400 uppercase">Любимый филиал КМВ</label>
+                                <select name="branch" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:border-primary outline-none mt-1">
+                                    ${branches.map(b => `<option value="${b.city}, ${b.address}">${b.city}, ${b.address}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-400 uppercase">Дата рождения / памятная дата</label>
+                                <input type="date" name="birthdate" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:border-primary outline-none mt-1">
+                            </div>
+                            <button type="submit" class="w-full bg-primary text-white py-4 rounded-2xl font-bold shadow-lg shadow-rose-200 active:scale-95 transition-all">
+                                Зарегистрироваться и получить 300 бонусов
+                            </button>
+                        </form>
+                    </div>
+                `;
+            } else {
+                const tier = getLoyaltyTier(customerProfile.totalSpent);
+                const progressPercent = Math.min(100, (customerProfile.totalSpent / tier.next) * 100);
+
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <!-- Profile Card -->
+                        <div class="bg-gradient-to-br from-rose-500 to-primary text-white p-6 rounded-3xl shadow-xl relative overflow-hidden">
+                            <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+                                <i data-lucide="award" class="w-48 h-48"></i>
+                            </div>
+                            <div class="flex justify-between items-start mb-4 relative z-10">
+                                <div>
+                                    <h4 class="text-xl font-bold">${customerProfile.name}</h4>
+                                    <p class="text-rose-100 text-xs">${customerProfile.phone}</p>
+                                </div>
+                                <span class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold">${tier.name}</span>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl flex justify-between items-center relative z-10">
+                                <div>
+                                    <p class="text-[10px] uppercase text-rose-100 font-bold">Бонусный баланс</p>
+                                    <p class="text-2xl font-extrabold">${customerProfile.bonuses} бонусов</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-[10px] uppercase text-rose-100 font-bold">Ваша скидка</p>
+                                    <p class="text-2xl font-extrabold">${tier.discount}%</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <div class="flex justify-between text-xs font-bold mb-2">
+                                <span class="text-slate-600">Уровень: ${tier.name}</span>
+                                <span class="text-primary">Выкуплено: ${customerProfile.totalSpent} ₽</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mb-2">
+                                <div class="bg-primary h-full rounded-full transition-all duration-500" style="width: ${progressPercent}%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-400">Кэшбэк с заказов: ${tier.cashback}% бонусами. До следующего уровня осталось: ${Math.max(0, tier.next - customerProfile.totalSpent)} ₽</p>
+                        </div>
+
+                        <!-- Edit Form -->
+                        <details class="group bg-slate-50 rounded-2xl border border-slate-100 p-4">
+                            <summary class="font-bold text-sm cursor-pointer select-none flex justify-between items-center text-slate-700">
+                                <span>Редактировать профиль</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <form onsubmit="saveProfile(event)" class="space-y-3 mt-4">
+                                <input type="text" name="name" required value="${customerProfile.name}" placeholder="Имя" class="w-full p-3 bg-white border border-slate-200 rounded-xl text-sm outline-none">
+                                <input type="tel" name="phone" required value="${customerProfile.phone}" placeholder="Телефон" class="w-full p-3 bg-white border border-slate-200 rounded-xl text-sm outline-none">
+                                <select name="branch" class="w-full p-3 bg-white border border-slate-200 rounded-xl text-sm outline-none">
+                                    ${branches.map(b => `<option value="${b.city}, ${b.address}" ${customerProfile.branch === `${b.city}, ${b.address}` ? 'selected' : ''}>${b.city}, ${b.address}</option>`).join('')}
+                                </select>
+                                <input type="date" name="birthdate" value="${customerProfile.birthdate || ''}" class="w-full p-3 bg-white border border-slate-200 rounded-xl text-sm outline-none">
+                                <button type="submit" class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold text-xs">Сохранить изменения</button>
+                            </form>
+                        </details>
+
+                        <!-- Order History -->
+                        <div>
+                            <h5 class="font-bold text-sm text-slate-800 mb-3">История заказов (${orderHistory.length})</h5>
+                            ${orderHistory.length === 0 ? `
+                                <p class="text-xs text-slate-400 text-center py-6 bg-slate-50 rounded-2xl">У вас пока нет оформленных заказов</p>
+                            ` : `
+                                <div class="space-y-3 max-h-60 overflow-y-auto">
+                                    ${orderHistory.map((o, idx) => `
+                                        <div class="p-3 bg-slate-50 border border-slate-100 rounded-2xl text-xs space-y-1">
+                                            <div class="flex justify-between font-bold text-slate-800">
+                                                <span>Заказ #${orderHistory.length - idx}</span>
+                                                <span class="text-primary">${o.total} ₽</span>
+                                            </div>
+                                            <p class="text-slate-500">${o.itemsSummary}</p>
+                                            <p class="text-[10px] text-slate-400">${o.date} • ${o.type}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        // UI Functions
+        function renderCategories() {
+            const list = document.getElementById('category-list');
+            list.innerHTML = categories.map(cat => `
+                <button onclick="filterCategory('${cat}')" class="category-btn ${currentCategory === cat ? 'active bg-primary text-white shadow-lg shadow-rose-200' : 'bg-white border border-slate-200 text-slate-700 hover:border-primary/50'} px-5 py-2.5 rounded-full text-sm font-semibold transition-all active:scale-95">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const filtered = currentCategory === "Все" ? products : products.filter(p => p.category === currentCategory);
             
-            if (!isActive) {
-                item.classList.add('active');
+            grid.innerHTML = filtered.map(p => `
+                <div class="product-card bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm flex flex-col h-full">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-slate-50">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">
+                        ${p.badge ? `<span class="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-xl shadow-md">${p.badge}</span>` : ''}
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <p class="text-[10px] text-slate-400 font-bold uppercase mb-1">${p.category.split(' ')[0]}</p>
+                        <h4 class="font-bold text-sm mb-2 line-clamp-2 text-slate-800">${p.name}</h4>
+                        
+                        ${p.options ? `
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                ${p.options.map(opt => `
+                                    <button onclick="updateProductPrice(${p.id}, ${opt})" class="text-[10px] font-bold border border-slate-200 px-2 py-1 rounded-md hover:border-primary hover:text-primary transition-colors active:scale-95">
+                                        ${opt} шт
+                                    </button>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+
+                        <div class="flex items-center justify-between mt-auto pt-2">
+                            <div>
+                                <span class="text-base md:text-lg font-bold text-slate-900" id="price-${p.id}">${p.price} ₽</span>
+                                ${p.oldPrice ? `<span class="text-[10px] text-slate-400 line-through ml-1">${p.oldPrice} ₽</span>` : ''}
+                            </div>
+                            <button onclick="addToCart(${p.id})" class="w-10 h-10 bg-primary text-white rounded-2xl flex items-center justify-center hover:bg-primaryLight transition-all shadow-lg shadow-rose-200 active:scale-95">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function updateProductPrice(id, qty) {
+            const product = products.find(p => p.id === id);
+            if (product.basePrice) {
+                product.price = product.basePrice * qty;
+            } else {
+                const packPrices = { 15: 2450, 25: 3900, 51: 7500 };
+                product.price = packPrices[qty] || product.price;
+            }
+            document.getElementById(`price-${id}`).innerText = `${product.price} ₽`;
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function renderBranches() {
+            const list = document.getElementById('branch-list');
+            list.innerHTML = branches.map(b => `
+                <div onclick="selectBranch(${b.id})" class="p-5 border-2 ${currentBranch.id === b.id ? 'border-primary bg-rose-50 shadow-md' : 'border-slate-100 hover:border-slate-200'} rounded-3xl cursor-pointer transition-all active:scale-95">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-slate-900 text-base">${b.city}</h4>
+                        <span class="text-[10px] font-bold text-secondary bg-green-50 px-2.5 py-1 rounded-full border border-green-100">ОТКРЫТО 24/7</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">${b.address}</p>
+                    <div class="flex gap-2">
+                        <a href="tel:${b.phone.replace(/\D/g, '')}" onclick="event.stopPropagation()" class="flex-grow flex items-center justify-center gap-2 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors">
+                            <i data-lucide="phone" class="w-3.5 h-3.5 text-primary"></i> Позвонить
+                        </a>
+                        <button onclick="event.stopPropagation(); showToast('Маршрут построен к филиалу: ${b.city}, ${b.address}')" class="flex-grow flex items-center justify-center gap-2 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors">
+                            <i data-lucide="navigation" class="w-3.5 h-3.5 text-primary"></i> Маршрут
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Logic Functions
+        function selectBranch(id) {
+            currentBranch = branches.find(b => b.id === id);
+            document.getElementById('current-branch-name').innerText = `${currentBranch.city}, ${currentBranch.address}`;
+            document.getElementById('checkout-pickup-branch').innerHTML = `
+                <div>
+                    <p class="font-bold text-slate-900">${currentBranch.city}, ${currentBranch.address}</p>
+                    <p class="text-xs text-slate-500">Круглосуточно 24/7</p>
+                </div>
+                <span class="text-xs font-bold text-primary bg-white px-3 py-1 rounded-xl shadow-sm">Выбрано</span>
+            `;
+            closeBranchModal();
+            renderBranches();
+            showToast(`Филиал изменен: ${currentBranch.city}`);
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartUI();
+            showToast('Товар успешно добавлен в корзину');
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            const tier = customerProfile ? getLoyaltyTier(customerProfile.totalSpent) : { discount: 0, cashback: 5 };
+            const discountAmount = Math.round(subtotal * (tier.discount / 100));
+            const maxBonusAllowed = customerProfile ? Math.min(customerProfile.bonuses, Math.round((subtotal - discountAmount) * 0.3)) : 0;
+            
+            if (useBonusAmount > maxBonusAllowed) useBonusAmount = maxBonusAllowed;
+            const finalTotal = Math.max(0, subtotal - discountAmount - useBonusAmount);
+            
+            const badge = document.getElementById('cart-count');
+            badge.innerText = count;
+            badge.classList.toggle('hidden', count === 0);
+            
+            const itemsContainer = document.getElementById('cart-items');
+            const emptyCart = document.getElementById('empty-cart');
+            const footer = document.getElementById('cart-footer');
+            const loyaltyInfo = document.getElementById('cart-loyalty-info');
+            
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '';
+                itemsContainer.appendChild(emptyCart);
+                emptyCart.classList.remove('hidden');
+                footer.classList.add('hidden');
+            } else {
+                emptyCart.classList.add('hidden');
+                footer.classList.remove('hidden');
+                document.getElementById('cart-total').innerText = `${finalTotal} ₽`;
+                
+                if (customerProfile) {
+                    loyaltyInfo.innerHTML = `
+                        <div class="flex justify-between font-semibold text-slate-700">
+                            <span>Накопительная скидка (${tier.discount}%):</span>
+                            <span class="text-secondary">-${discountAmount} ₽</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-rose-100">
+                            <span class="text-slate-600">Списать бонусы (доступно: ${customerProfile.bonuses}):</span>
+                            <input type="number" min="0" max="${maxBonusAllowed}" value="${useBonusAmount}" onchange="setBonusUsage(this.value)" class="w-20 p-1 text-center border border-slate-200 rounded-lg text-xs font-bold text-primary outline-none">
+                        </div>
+                        <p class="text-[10px] text-slate-400">Оплата бонусами до 30% от суммы заказа</p>
+                    `;
+                } else {
+                    loyaltyInfo.innerHTML = `
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-600">Хотите скидку до 15% и 300 бонусов?</span>
+                            <button onclick="openAccountModal()" class="text-primary font-bold hover:underline">Войти / Регистрация</button>
+                        </div>
+                    `;
+                }
+                
+                itemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 items-center bg-slate-50/70 p-3 rounded-2xl border border-slate-100">
+                        <img src="${item.image}" class="w-20 h-20 object-cover rounded-xl shadow-sm">
+                        <div class="flex-grow">
+                            <h4 class="font-bold text-sm mb-1 text-slate-800">${item.name}</h4>
+                            <p class="text-primary font-bold mb-2">${item.price} ₽</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center border border-slate-200 bg-white rounded-xl shadow-sm">
+                                    <button onclick="changeQty(${item.id}, -1)" class="p-1.5 px-3 text-slate-500 hover:text-primary font-bold">-</button>
+                                    <span class="text-sm font-bold px-2">${item.quantity}</span>
+                                    <button onclick="changeQty(${item.id}, 1)" class="p-1.5 px-3 text-slate-500 hover:text-primary font-bold">+</button>
+                                </div>
+                                <button onclick="removeFromCart(${item.id})" class="text-[11px] font-bold text-slate-400 hover:text-primary uppercase transition-colors">Удалить</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
             }
         }
 
-        (function() {
-            const canvas = document.getElementById('starsCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let particles = [];
-            const colors = ['#fde047', '#eab308', '#fffbeb', '#fbbf24'];
+        function setBonusUsage(val) {
+            useBonusAmount = parseInt(val) || 0;
+            updateCartUI();
+        }
 
-            function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) removeFromCart(id);
+                else updateCartUI();
             }
+        }
 
-            window.addEventListener('resize', resize);
-            resize();
+        function removeFromCart(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+            showToast('Товар удален из корзины');
+        }
 
-            function Particle() {
-                this.init();
+        // Quiz Logic
+        const quizSteps = [
+            {
+                question: "Кому выбираете букет?",
+                options: ["Любимой", "Маме", "Коллеге", "На свадьбу", "Другое"]
+            },
+            {
+                question: "Ваш бюджет?",
+                options: ["До 2000 ₽", "2000 - 4000 ₽", "4000 - 7000 ₽", "Более 7000 ₽"]
+            },
+            {
+                question: "Предпочтения по цвету?",
+                options: ["Красный / Розовый", "Белый / Кремовый", "Яркий микс", "Нежные пастельные тона"]
             }
+        ];
 
-            Particle.prototype.init = function() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 1.5 + 0.5;
-                this.speedY = Math.random() * 1.2 + 0.5; // Чуть быстрее падение для эффекта "искр"
-                this.speedX = (Math.random() - 0.5) * 0.3;
-                this.color = colors[Math.floor(Math.random() * colors.length)];
-                this.opacity = Math.random() * 0.6 + 0.2;
-                this.flicker = Math.random() * 0.03 + 0.01;
-                this.blur = Math.random() * 3;
-            };
+        function openQuiz() {
+            quizStep = 0;
+            quizAnswers = {};
+            document.getElementById('quiz-modal').classList.remove('hidden');
+            renderQuizStep();
+        }
 
-            Particle.prototype.update = function() {
-                this.y += this.speedY;
-                this.x += this.speedX;
-                this.opacity += this.flicker;
+        function closeQuiz() {
+            document.getElementById('quiz-modal').classList.add('hidden');
+        }
 
-                if (this.opacity > 1 || this.opacity < 0.2) {
-                    this.flicker = -this.flicker;
-                }
+        function renderQuizStep() {
+            const content = document.getElementById('quiz-content');
+            const step = quizSteps[quizStep];
+            
+            content.innerHTML = `
+                <div class="text-center mb-8">
+                    <span class="text-primary font-bold text-xs uppercase tracking-widest bg-rose-50 px-3 py-1 rounded-full border border-rose-100">Шаг ${quizStep + 1} из ${quizSteps.length}</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold mt-3 text-slate-900">${step.question}</h2>
+                </div>
+                <div class="grid gap-3">
+                    ${step.options.map(opt => `
+                        <button onclick="nextQuizStep('${opt}')" class="w-full p-5 text-left bg-slate-50 hover:bg-rose-50 border-2 border-slate-100 hover:border-primary rounded-2xl font-semibold text-slate-800 transition-all shadow-sm active:scale-95 flex items-center justify-between group">
+                            <span>${opt}</span>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:text-primary transition-colors"></i>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+            lucide.createIcons();
+        }
 
-                if (this.y > canvas.height) {
-                    this.y = -10;
-                    this.x = Math.random() * canvas.width;
-                    this.speedY = Math.random() * 1.2 + 0.5;
-                }
-                if (this.x > canvas.width) this.x = 0;
-                if (this.x < 0) this.x = canvas.width;
-            };
-
-            Particle.prototype.draw = function() {
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, this.opacity);
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = this.color;
-                ctx.shadowBlur = this.blur + 2;
-                ctx.shadowColor = this.color;
-                ctx.fill();
-                ctx.restore();
-            };
-
-            function init() {
-                particles = [];
-                // Больше частиц для эффекта живого неба
-                const count = Math.min(350, Math.floor((canvas.width * canvas.height) / 4000));
-                for (let i = 0; i < count; i++) {
-                    particles.push(new Particle());
-                }
+        function nextQuizStep(answer) {
+            quizAnswers[quizStep] = answer;
+            quizStep++;
+            if (quizStep < quizSteps.length) {
+                renderQuizStep();
+            } else {
+                showQuizResults();
             }
+        }
 
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (let i = 0; i < particles.length; i++) {
-                    particles[i].update();
-                    particles[i].draw();
-                }
-                requestAnimationFrame(animate);
+        function showQuizResults() {
+            const content = document.getElementById('quiz-content');
+            content.innerHTML = `
+                <div class="text-center animate-fade-in">
+                    <div class="w-20 h-20 bg-green-100 text-secondary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-md shadow-green-100">
+                        <i data-lucide="check-circle" class="w-10 h-10"></i>
+                    </div>
+                    <h2 class="text-2xl font-extrabold mb-3 text-slate-900">Идеальные варианты подобраны!</h2>
+                    <p class="text-slate-500 mb-8 max-w-sm mx-auto text-sm">Наши флористы подготовили подборку букетов под ваши параметры со скидкой 10%.</p>
+                    <button onclick="closeQuiz(); filterCategory('Букеты по оптовым ценам'); document.getElementById('product-grid').scrollIntoView({behavior: 'smooth'})" class="w-full bg-primary hover:bg-primaryLight text-white py-4 rounded-2xl font-bold shadow-xl shadow-rose-200 active:scale-95 text-base transition-all">
+                        Посмотреть персональную подборку
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Checkout Logic
+        function toggleDeliveryFields(isDelivery) {
+            document.getElementById('delivery-fields').classList.toggle('hidden', !isDelivery);
+            document.getElementById('pickup-fields').classList.toggle('hidden', isDelivery);
+            
+            document.getElementById('label-delivery').classList.toggle('border-primary', isDelivery);
+            document.getElementById('label-delivery').classList.toggle('bg-rose-50', isDelivery);
+            document.getElementById('label-delivery').querySelector('span').classList.toggle('text-primary', isDelivery);
+            
+            document.getElementById('label-pickup').classList.toggle('border-primary', !isDelivery);
+            document.getElementById('label-pickup').classList.toggle('bg-rose-50', !isDelivery);
+            document.getElementById('label-pickup').querySelector('span').classList.toggle('text-primary', !isDelivery);
+        }
+
+        function handleCheckout(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            let message = `*Новый заказ с сайта Цветочный Склад 24/7 (КМВ)*\n\n`;
+            message += `*Состав заказа:*\n`;
+            cart.forEach(item => {
+                message += `- ${item.name} x${item.quantity} (${item.price * item.quantity} ₽)\n`;
+            });
+            message += `\n*Итого к оплате:* ${cart.reduce((sum, i) => sum + i.price * i.quantity, 0)} ₽\n\n`;
+            message += `*Способ получения:* ${data.delivery_type === 'delivery' ? 'Доставка по КМВ' : 'Самовывоз 24/7'}\n`;
+            if (data.delivery_type === 'delivery') message += `*Адрес доставки:* ${data.address}\n`;
+            else message += `*Филиал самовывоза:* ${currentBranch.city}, ${currentBranch.address}\n`;
+            
+            if (data.postcard) message += `*Текст открытки:* ${data.postcard}\n`;
+            if (data.photo_before) message += `✅ Прислать фото готового букета перед отправкой\n`;
+            if (data.anonymous) message += `🕵️ Доставить анонимно\n`;
+
+            const whatsappUrl = `https://wa.me/79062848180?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Modal Controls
+        const branchTrigger = document.getElementById('branch-trigger');
+        const branchModal = document.getElementById('branch-modal');
+        const cartModal = document.getElementById('cart-modal');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const accountModal = document.getElementById('account-modal');
+        const quizModal = document.getElementById('quiz-modal');
+
+        branchTrigger.onclick = () => branchModal.classList.remove('hidden');
+        function closeBranchModal() { branchModal.classList.add('hidden'); }
+        function toggleCart() { cartModal.classList.toggle('hidden'); }
+        function openAccountModal() {
+            renderAccountContent();
+            accountModal.classList.remove('hidden');
+        }
+        function closeAccountModal() { accountModal.classList.add('hidden'); }
+        function openQuiz() {
+            quizStep = 0;
+            quizAnswers = {};
+            quizModal.classList.remove('hidden');
+            renderQuizStep();
+        }
+        function closeQuiz() { quizModal.classList.add('hidden'); }
+        function openCheckout() { 
+            if (cart.length === 0) {
+                showToast('Ваша корзина пуста');
+                return;
             }
+            cartModal.classList.add('hidden');
+            checkoutModal.classList.remove('hidden');
+        }
+        function closeCheckout() { checkoutModal.classList.add('hidden'); }
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
-            init();
-            animate();
+        function showToast(msg) {
+            const existing = document.getElementById('toast-notification');
+            if (existing) existing.remove();
 
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, { threshold: 0.15 });
+            const toast = document.createElement('div');
+            toast.id = 'toast-notification';
+            toast.className = 'fixed top-24 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-2xl text-sm font-bold z-[100] animate-fade-in shadow-2xl border border-slate-800 flex items-center gap-2';
+            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i> ${msg}`;
+            document.body.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
+        }
 
-            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-        })();
+        // Initial Render
+        renderCategories();
+        renderProducts();
+        renderBranches();
+        document.getElementById('checkout-pickup-branch').innerHTML = `
+            <div>
+                <p class="font-bold text-slate-900">${currentBranch.city}, ${currentBranch.address}</p>
+                <p class="text-xs text-slate-500">Круглосуточно 24/7</p>
+            </div>
+            <span class="text-xs font-bold text-primary bg-white px-3 py-1 rounded-xl shadow-sm">Выбрано</span>
+        `;
     </script>
 </body>
 </html>
